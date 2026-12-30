@@ -8,19 +8,21 @@
 
 <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-<title>2027 | Your life, beautifully organized.</title>
+<meta name="theme-color" content="#fcf7f7">
+
+<title>Planner LF</title>
 
 <style>
 
-:root {
+:root{
 
-  --pink:#f4e5e7; --rose:#c58f99; --bg:#fcf8f7;
+ --rose:#bd8793;--pink:#f4e7e9;--bg:#fcf8f7;
 
-  --green:#dce9df; --sage:#789681; --text:#51474a;
+ --text:#51474a;--muted:#9b898d;--white:#fff;
 
-  --white:#fff;
+ --green:#e5eee7;--sage:#789681;--line:#f0e5e6;
 
 }
 
@@ -28,83 +30,137 @@
 
 body{margin:0;background:var(--bg);color:var(--text);
 
-font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 
-header{padding:28px 20px 18px;background:var(--white)}
+ padding-bottom:90px}
 
-header h1{font-family:Georgia,serif;font-weight:400;
+header{background:white;padding:20px 20px 13px;
 
-font-size:35px;margin:0;color:#b7838d}
+ display:flex;align-items:center;justify-content:space-between;
 
-header p{margin:5px 0 0;font-size:12px;letter-spacing:2px}
+ position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
 
-nav{display:flex;overflow-x:auto;gap:8px;padding:12px;
+.brand{font:30px Georgia,serif;color:var(--rose)}
 
-background:white;position:sticky;top:0;z-index:5}
+.brand small{display:block;font:9px sans-serif;letter-spacing:2px;color:var(--muted)}
 
-nav button{border:0;background:#f7eeee;color:#80666c;
+.plus{border:0;background:var(--pink);color:var(--rose);
 
-padding:11px 15px;border-radius:22px;white-space:nowrap}
+ width:43px;height:43px;border-radius:50%;font-size:27px}
 
-nav button.active{background:var(--rose);color:white}
-
-main{padding:18px;max-width:750px;margin:auto}
+main{max-width:760px;margin:auto;padding:18px}
 
 .page{display:none}.page.active{display:block}
 
-h2{font-family:Georgia,serif;font-weight:400;font-size:27px}
+h2{font:29px Georgia,serif;font-weight:400;margin:15px 0}
 
-h3{font-size:16px;font-weight:600}
+h3{font-size:16px;margin:5px 0 13px}
 
-.card{background:white;border-radius:17px;padding:17px;
+p{line-height:1.5}
 
-margin:12px 0;box-shadow:0 2px 12px #79545a0b}
+.card{background:white;border-radius:18px;padding:17px;
 
-input,select,textarea{width:100%;padding:12px;margin:6px 0;
+ margin:12px 0;box-shadow:0 3px 15px #76545a09}
 
-border:1px solid #eadcde;border-radius:10px;
-
-background:#fff;color:var(--text);font:inherit}
-
-button.primary{border:0;background:var(--rose);color:white;
-
-padding:12px 17px;border-radius:22px;margin:5px 0}
-
-button.secondary{border:0;background:var(--pink);color:#80666c;
-
-padding:9px 13px;border-radius:18px}
+.muted{color:var(--muted);font-size:13px}
 
 .row{display:flex;gap:8px;align-items:center}
 
-.row>*{flex:1;min-width:0}
+.row>*{min-width:0;flex:1}
 
-.item{padding:12px;border-radius:12px;margin:8px 0;
+button,select,input,textarea{font:inherit}
 
-display:flex;gap:10px;align-items:center}
+button{cursor:pointer}
 
-.task{background:var(--green)}
+.primary{border:0;background:var(--rose);color:white;
 
-.event{background:var(--pink)}
+ border-radius:22px;padding:12px 17px;margin:5px 0}
 
-.item small{display:block;opacity:.7;margin-top:3px}
+.secondary{border:0;background:var(--pink);color:#80666c;
 
-.item input[type=checkbox]{width:auto}
+ border-radius:20px;padding:9px 13px;margin:3px}
 
-.muted{color:#9a898c;font-size:13px}
+input,select,textarea{width:100%;padding:12px;margin:6px 0;
 
-.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+ border:1px solid var(--line);border-radius:11px;
 
-.day{background:white;border-radius:9px;min-height:42px;
+ background:white;color:var(--text)}
 
-display:flex;align-items:center;justify-content:center;font-size:13px}
+textarea{min-height:75px;resize:vertical}
+
+label{font-size:12px;color:var(--muted)}
+
+.item{padding:13px;border-radius:13px;margin:8px 0;
+
+ display:flex;gap:10px;align-items:center;background:#f8f1f2}
+
+.item.task{background:var(--green)}
+
+.item input[type=checkbox]{width:19px;height:19px}
+
+.item .info{flex:1;min-width:0}
+
+.item small{display:block;color:var(--muted);margin-top:4px}
+
+.item button{flex:none}
+
+.bottom{position:fixed;bottom:0;left:0;right:0;
+
+ background:#fff;border-top:1px solid var(--line);
+
+ display:flex;justify-content:space-around;padding:9px 3px;
+
+ padding-bottom:max(9px,env(safe-area-inset-bottom));z-index:10}
+
+.bottom button{border:0;background:none;color:var(--muted);
+
+ font-size:10px;display:flex;flex-direction:column;
+
+ align-items:center;gap:4px;min-width:52px}
+
+.bottom button span{font-size:21px}
+
+.bottom button.active{color:var(--rose);font-weight:700}
+
+.daytitle{font:23px Georgia,serif;text-transform:capitalize}
+
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+
+.day{min-height:47px;background:#faf6f6;border-radius:9px;
+
+ display:flex;flex-direction:column;align-items:center;
+
+ justify-content:center;font-size:13px;gap:3px}
 
 .day.today{background:var(--rose);color:white}
 
-.day.has{border:1px solid var(--rose)}
+.dots{display:flex;gap:2px}
 
-label{font-size:13px}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--rose)}
 
-footer{text-align:center;padding:25px;color:#b49da1;font-size:12px}
+.weekday{font-size:10px;text-align:center;color:var(--muted);padding:5px}
+
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:10px 0}
+
+.tabs button{white-space:nowrap}
+
+.tag{font-size:11px;padding:4px 8px;border-radius:12px;background:var(--pink)}
+
+.empty{text-align:center;padding:25px;color:var(--muted);font-size:13px}
+
+.modal{display:none;position:fixed;inset:0;background:#30252a66;
+
+ z-index:30;align-items:flex-end;justify-content:center}
+
+.modal.open{display:flex}
+
+.modalbox{background:white;width:100%;max-width:600px;
+
+ border-radius:23px 23px 0 0;padding:22px;
+
+ max-height:88vh;overflow:auto}
+
+hr{border:0;border-top:1px solid var(--line);margin:15px 0}
 
 </style>
 
@@ -114,447 +170,811 @@ footer{text-align:center;padding:25px;color:#b49da1;font-size:12px}
 
 <header>
 
-<h1>2027</h1>
+ <div class="brand">Planner LF<small>YOUR LIFE, BEAUTIFULLY ORGANIZED</small></div>
 
-<p>YOUR LIFE, BEAUTIFULLY ORGANIZED.</p>
+ <button class="plus" onclick="quickAdd()">+</button>
 
 </header>
 
-<nav>
-
-<button class="active" onclick="show('agenda',this)">Agenda</button>
-
-<button onclick="show('mes',this)">Mês</button>
-
-<button onclick="show('financeiro',this)">Financeiro</button>
-
-<button onclick="show('habitos',this)">Hábitos</button>
-
-<button onclick="show('gaya',this)">Gaya</button>
-
-</nav>
-
 <main>
 
-<section id="agenda" class="page active">
+<section id="home" class="page active">
 
-<h2>Minha agenda</h2>
+ <p class="muted" id="todayLong"></p>
 
-<div class="card">
+ <h2>Meu dia</h2>
 
-<div class="row">
+ <div id="homeList"></div>
 
-<button class="secondary" onclick="changeDay(-1)">‹</button>
-
-<strong id="dateLabel"></strong>
-
-<button class="secondary" onclick="changeDay(1)">›</button>
-
-</div>
-
-<button class="secondary" onclick="today()">Hoje</button>
-
-</div>
-
-<div class="card">
-
-<h3>Novo compromisso ou tarefa</h3>
-
-<select id="kind"><option value="task">Tarefa</option>
-
-<option value="event">Compromisso</option></select>
-
-<input id="entryTime" type="time">
-
-<input id="entryTitle" placeholder="O que você precisa fazer?">
-
-<textarea id="entryNote" placeholder="Observações (opcional)"></textarea>
-
-<button class="primary" onclick="addEntry()">Adicionar à agenda</button>
-
-</div>
-
-<div id="dailyList"></div>
+ <div class="empty" id="homeEmpty">Seu dia está livre. Que bom ter espaço para respirar. ♡</div>
 
 </section>
 
-<section id="mes" class="page">
+<section id="agenda" class="page">
 
-<h2>Meu mês</h2>
+ <h2>Agenda</h2>
 
-<div class="card">
+ <div class="tabs">
 
-<div class="row">
+  <button class="secondary" onclick="setView('day')">Dia</button>
 
-<button class="secondary" onclick="changeMonth(-1)">‹</button>
+  <button class="secondary" onclick="setView('week')">Semana</button>
 
-<strong id="monthLabel"></strong>
+  <button class="secondary" onclick="setView('month')">Mês</button>
 
-<button class="secondary" onclick="changeMonth(1)">›</button>
+ </div>
 
-</div>
+ <div class="card">
 
-<div class="grid" id="calendar"></div>
+  <div class="row">
 
-</div>
+   <button class="secondary" onclick="moveDate(-1)">‹</button>
 
-<div class="card">
+   <strong id="agendaLabel" style="text-align:center"></strong>
 
-<h3>Metas do mês</h3>
+   <button class="secondary" onclick="moveDate(1)">›</button>
 
-<textarea id="monthlyGoals" placeholder="O que quero realizar neste mês?"></textarea>
+  </div>
 
-<button class="primary" onclick="saveGoals()">Salvar metas</button>
+  <button class="secondary" onclick="goToday()">Hoje</button>
 
-<h3>Notas e planejamento</h3>
+  <div id="agendaCalendar"></div>
 
-<textarea id="monthlyNotes" placeholder="Ideias, planos e lembretes..."></textarea>
+ </div>
 
-<button class="primary" onclick="saveNotes()">Salvar notas</button>
-
-</div>
+ <div id="agendaList"></div>
 
 </section>
 
-<section id="financeiro" class="page">
+<section id="tasks" class="page">
 
-<h2>Meu financeiro</h2>
+ <h2>Tarefas & ideias</h2>
 
-<div class="card">
+ <div class="card">
 
-<p class="muted">Saldo registrado</p>
+  <h3>Nova tarefa</h3>
 
-<h2 id="balance">R$ 0,00</h2>
+  <input id="taskTitle" placeholder="O que precisa ser feito?">
 
-<div class="row">
+  <div class="row">
 
-<div><small>Receitas</small><strong id="income">R$ 0,00</strong></div>
+   <input id="taskDate" type="date">
 
-<div><small>Despesas</small><strong id="expense">R$ 0,00</strong></div>
+   <input id="taskTime" type="time">
 
-</div>
+  </div>
 
-</div>
+  <select id="taskCategory"></select>
 
-<div class="card">
+  <button class="primary" onclick="addTask()">Adicionar tarefa</button>
 
-<h3>Novo lançamento</h3>
+ </div>
 
-<select id="moneyType"><option value="in">Receita</option>
+ <div class="card">
 
-<option value="out">Despesa</option></select>
+  <h3>Minhas tarefas</h3>
 
-<input id="moneyName" placeholder="Descrição">
+  <div id="taskList"></div>
 
-<input id="moneyValue" type="number" step="0.01" placeholder="Valor em R$">
+ </div>
 
-<select id="moneyCategory">
+ <div class="card">
 
-<option>Salário</option><option>Gaya</option><option>Moradia</option>
+  <h3>Caixa de ideias</h3>
 
-<option>Alimentação</option><option>Transporte</option>
+  <textarea id="ideaText" placeholder="Anote uma ideia para não esquecer..."></textarea>
 
-<option>Saúde</option><option>Estudos</option><option>Lazer</option>
+  <button class="primary" onclick="addIdea()">Guardar ideia</button>
 
-<option>Compras</option><option>Investimentos</option><option>Outros</option>
+  <div id="ideaList"></div>
 
-</select>
-
-<button class="primary" onclick="addMoney()">Registrar</button>
-
-</div>
-
-<div class="card"><h3>Movimentações</h3><div id="moneyList"></div></div>
+ </div>
 
 </section>
 
-<section id="habitos" class="page">
+<section id="habits" class="page">
 
-<h2>Meus hábitos</h2>
+ <h2>Hábitos</h2>
 
-<div class="card">
+ <p class="muted">Pequenas escolhas, grandes mudanças.</p>
 
-<p class="muted">Pequenas escolhas, grandes mudanças.</p>
+ <div class="card">
 
-<input id="habitName" placeholder="Adicionar um hábito">
+  <input id="habitName" placeholder="Qual hábito deseja acompanhar?">
 
-<button class="primary" onclick="addHabit()">Adicionar hábito</button>
+  <button class="primary" onclick="addHabit()">Adicionar hábito</button>
 
-<div id="habitList"></div>
+  <div id="habitList"></div>
 
-</div>
+ </div>
 
 </section>
 
-<section id="gaya" class="page">
+<section id="more" class="page">
 
-<h2>Gaya</h2>
+ <h2>Mais do Planner</h2>
 
-<p class="muted">Gestão profissional e planejamento da empresa.</p>
+ <div class="card">
 
-<div class="card">
+  <h3>Meu espaço</h3>
 
-<h3>Planejamento e metas</h3>
+  <div class="tabs" style="flex-wrap:wrap">
 
-<textarea id="gayaGoals" placeholder="Metas comerciais, faturamento e objetivos..."></textarea>
+   <button class="secondary" onclick="sub('finance')">Financeiro</button>
 
-<button class="primary" onclick="saveGaya()">Salvar planejamento</button>
+   <button class="secondary" onclick="sub('content')">Conteúdos</button>
 
-</div>
+   <button class="secondary" onclick="sub('gaya')">Gestão Gaya</button>
 
-<div class="card">
+   <button class="secondary" onclick="sub('goals')">Metas</button>
 
-<h3>Eventos e vivências</h3>
+   <button class="secondary" onclick="sub('settings')">Configurações</button>
 
-<input id="gayaEvent" placeholder="Nome do evento">
+  </div>
 
-<input id="gayaDate" type="date">
+ </div>
 
-<textarea id="gayaDetail" placeholder="Detalhes, fornecedores, vagas e tarefas..."></textarea>
+ <div id="finance" class="subpage" style="display:none">
 
-<button class="primary" onclick="addGayaEvent()">Adicionar evento</button>
+  <h2>Financeiro</h2>
 
-<div id="gayaList"></div>
+  <div class="tabs">
 
-</div>
+   <button class="secondary" onclick="financeScope='personal';renderFinance()">Pessoal</button>
 
-<div class="card">
+   <button class="secondary" onclick="financeScope='gaya';renderFinance()">Gaya</button>
 
-<h3>Ideias e conteúdo</h3>
+  </div>
 
-<textarea id="gayaIdeas" placeholder="Campanhas, parcerias, fornecedores e ideias..."></textarea>
+  <div class="card">
 
-<button class="primary" onclick="saveIdeas()">Salvar ideias</button>
+   <p class="muted">Saldo registrado</p>
 
-</div>
+   <h2 id="balance">R$ 0,00</h2>
+
+   <div class="row">
+
+    <div><small>Receitas</small><h3 id="income">R$ 0,00</h3></div>
+
+    <div><small>Despesas</small><h3 id="expense">R$ 0,00</h3></div>
+
+   </div>
+
+  </div>
+
+  <div class="card">
+
+   <h3>Novo lançamento</h3>
+
+   <select id="moneyType"><option value="in">Receita</option><option value="out">Despesa</option></select>
+
+   <input id="moneyName" placeholder="Descrição">
+
+   <input id="moneyValue" type="number" step=".01" placeholder="Valor em R$">
+
+   <input id="moneyDate" type="date">
+
+   <input id="moneyCategory" placeholder="Categoria">
+
+   <button class="primary" onclick="addMoney()">Registrar</button>
+
+  </div>
+
+  <div class="card"><h3>Movimentações</h3><div id="moneyList"></div></div>
+
+ </div>
+
+ <div id="content" class="subpage" style="display:none">
+
+  <h2>Conteúdos</h2>
+
+  <p class="muted">Seu planejamento editorial em um só lugar.</p>
+
+  <div class="card">
+
+   <h3>Adicionar conteúdo</h3>
+
+   <input id="contentTitle" placeholder="Título ou ideia do conteúdo">
+
+   <select id="contentProfile">
+
+    <option value="Gaya">Gaya</option>
+
+    <option value="Pessoal">Instagram pessoal</option>
+
+   </select>
+
+   <div class="row">
+
+    <select id="contentFormat">
+
+     <option>Reel</option><option>Story</option><option>Carrossel</option>
+
+     <option>Foto</option><option>Vídeo</option><option>Outro</option>
+
+    </select>
+
+    <select id="contentStatus">
+
+     <option>Ideia</option><option>Planejamento</option>
+
+     <option>Produção</option><option>Aprovação</option>
+
+     <option>Agendado</option><option>Publicado</option>
+
+    </select>
+
+   </div>
+
+   <input id="contentDate" type="date">
+
+   <input id="contentChannel" placeholder="Canal (Instagram, TikTok, WhatsApp...)">
+
+   <textarea id="contentCaption" placeholder="Legenda, roteiro e referências"></textarea>
+
+   <button class="primary" onclick="addContent()">Salvar conteúdo</button>
+
+  </div>
+
+  <div class="card">
+
+   <h3>Calendário editorial</h3>
+
+   <select id="contentFilter" onchange="renderContents()">
+
+    <option value="Todos">Todos os perfis</option>
+
+    <option>Gaya</option><option>Pessoal</option>
+
+   </select>
+
+   <div id="contentList"></div>
+
+  </div>
+
+ </div>
+
+ <div id="gaya" class="subpage" style="display:none">
+
+  <h2>Gestão Gaya</h2>
+
+  <div class="card">
+
+   <h3>Planejamento e metas</h3>
+
+   <textarea id="gayaGoals" placeholder="Objetivos, metas e planejamento..."></textarea>
+
+   <button class="primary" onclick="saveText('gayaGoals')">Salvar</button>
+
+  </div>
+
+  <div class="card">
+
+   <h3>Novo evento / vivência</h3>
+
+   <input id="gayaEvent" placeholder="Nome do evento">
+
+   <input id="gayaDate" type="date">
+
+   <textarea id="gayaDetail" placeholder="Detalhes, fornecedores, vagas e tarefas"></textarea>
+
+   <button class="primary" onclick="addGaya()">Adicionar evento</button>
+
+   <div id="gayaList"></div>
+
+  </div>
+
+  <div class="card">
+
+   <h3>Notas da Gaya</h3>
+
+   <textarea id="gayaIdeas" placeholder="Campanhas, parcerias, fornecedores e ideias"></textarea>
+
+   <button class="primary" onclick="saveText('gayaIdeas')">Salvar notas</button>
+
+  </div>
+
+ </div>
+
+ <div id="goals" class="subpage" style="display:none">
+
+  <h2>Metas</h2>
+
+  <div class="card">
+
+   <h3>Metas do mês</h3>
+
+   <input id="goalMonth" type="month">
+
+   <textarea id="goalText" placeholder="O que quero realizar?"></textarea>
+
+   <button class="primary" onclick="saveGoal()">Salvar metas</button>
+
+  </div>
+
+ </div>
+
+ <div id="settings" class="subpage" style="display:none">
+
+  <h2>Configurações</h2>
+
+  <div class="card">
+
+   <h3>Personalização</h3>
+
+   <label>Cor principal</label>
+
+   <input type="color" id="accent" value="#bd8793" onchange="changeAccent()">
+
+   <hr>
+
+   <h3>Categorias da agenda</h3>
+
+   <input id="categoryName" placeholder="Nome da categoria">
+
+   <input id="categoryColor" type="color" value="#bd8793">
+
+   <button class="primary" onclick="addCategory()">Adicionar categoria</button>
+
+   <div id="categoryList"></div>
+
+  </div>
+
+  <div class="card">
+
+   <h3>Dados</h3>
+
+   <p class="muted">Os dados desta versão ficam armazenados neste navegador. Exporte uma cópia periodicamente.</p>
+
+   <button class="primary" onclick="exportData()">Exportar meus dados</button>
+
+  </div>
+
+ </div>
 
 </section>
 
 </main>
 
-<footer>2027 · Your life, beautifully organized.</footer>
+<nav class="bottom">
+
+ <button class="active" data-page="home" onclick="page('home',this)"><span>⌂</span>Início</button>
+
+ <button data-page="agenda" onclick="page('agenda',this)"><span>▦</span>Agenda</button>
+
+ <button data-page="tasks" onclick="page('tasks',this)"><span>✓</span>Tarefas</button>
+
+ <button data-page="habits" onclick="page('habits',this)"><span>♡</span>Hábitos</button>
+
+ <button data-page="more" onclick="page('more',this)"><span>•••</span>Mais</button>
+
+</nav>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+
+ <div class="modalbox">
+
+  <div class="row"><h3>Adicionar rapidamente</h3><button class="secondary" onclick="closeModal()">Fechar</button></div>
+
+  <button class="primary" onclick="quick('event')">＋ Compromisso</button>
+
+  <button class="primary" onclick="quick('task')">＋ Tarefa</button>
+
+  <button class="primary" onclick="quick('idea')">＋ Ideia</button>
+
+  <button class="primary" onclick="quick('expense')">＋ Despesa</button>
+
+  <button class="primary" onclick="quick('note')">＋ Nota</button>
+
+ </div>
+
+</div>
 
 <script>
 
-const get=(k,d)=>JSON.parse(localStorage.getItem(k)||JSON.stringify(d));
+const $=id=>document.getElementById(id);
+
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 
 const put=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 
-let selected=new Date(2027,0,1), month=new Date(2027,0,1);
+const todayKey=()=>localDate(new Date());
 
-let entries=get('entries',[]), money=get('money',[]),
+function localDate(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 
-habits=get('habits',[]), gaya=get('gayaEvents',[]);
+function brl(n){return Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
 
-function show(id,btn){
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+let entries=get('entries',[]),money=get('money',[]),habits=get('habits',[]),
 
- document.getElementById(id).classList.add('active');
+ gaya=get('gayaEvents',[]),contents=get('contents',[]),ideas=get('ideas',[]),
 
- document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ categories=get('categories',[{name:'Pessoal',color:'#bd8793'},{name:'Estudos',color:'#9aabc2'},{name:'Gaya',color:'#789681'},{name:'Saúde',color:'#d7a6a4'}]);
+
+let selected=new Date(),view='day',financeScope='personal';
+
+function page(id,btn){
+
+ document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+
+ $(id).classList.add('active');
+
+ document.querySelectorAll('.bottom button').forEach(x=>x.classList.remove('active'));
 
  btn.classList.add('active');
 
- render();
+ if(id==='home')renderHome();
+
+ if(id==='agenda')renderAgenda();
+
+ if(id==='tasks')renderTasks();
+
+ if(id==='habits')renderHabits();
 
 }
 
-function dateKey(d){return d.toISOString().slice(0,10)}
+function sub(id){
 
-function dateText(d){return d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+ document.querySelectorAll('.subpage').forEach(x=>x.style.display='none');
 
-function changeDay(n){selected.setDate(selected.getDate()+n);render()}
+ $(id).style.display='block';
 
-function today(){selected=new Date();render()}
+ if(id==='finance')renderFinance();
 
-function addEntry(){
+ if(id==='content')renderContents();
 
- let title=document.getElementById('entryTitle').value.trim();
+ if(id==='gaya')renderGaya();
 
- if(!title)return alert('Escreva uma descrição.');
+ if(id==='settings')renderCategories();
 
- entries.push({id:Date.now(),date:dateKey(selected),time:entryTime.value,
-
- title,note:entryNote.value,kind:kind.value,done:false});
-
- put('entries',entries);entryTitle.value='';entryNote.value='';render();
+ if(id==='goals')$('goalMonth').value=todayKey().slice(0,7);
 
 }
 
-function renderAgenda(){
+function quickAdd(){$('modal').classList.add('open')}
 
- dateLabel.textContent=dateText(selected);
+function closeModal(){$('modal').classList.remove('open')}
 
- let list=entries.filter(e=>e.date===dateKey(selected)).sort((a,b)=>a.time.localeCompare(b.time));
+function quick(type){
 
- dailyList.innerHTML=list.length?'':'<p class="muted">Nenhum item por aqui. Aproveite para planejar seu dia.</p>';
+ closeModal();
 
- list.forEach(e=>{
+ if(type==='event'||type==='task'){
 
- let div=document.createElement('div');div.className='item '+(e.kind==='task'?'task':'event');
+  page('agenda',document.querySelector('[data-page="agenda"]'));
 
- div.innerHTML=`<input type="checkbox" ${e.done?'checked':''} aria-label="Concluir">
+  $('taskTitle').value='';
 
- <div style="flex:1"><strong>${e.time||'Sem horário'} · ${escapeHtml(e.title)}</strong>
+  openEntry(type);
 
- <small>${e.kind==='task'?'Tarefa':'Compromisso'} ${escapeHtml(e.note||'')}</small></div>
+ }else if(type==='idea'){
 
- <button class="secondary">×</button>`;
+  page('tasks',document.querySelector('[data-page="tasks"]'));
 
- div.querySelector('input').onchange=ev=>{e.done=ev.target.checked;put('entries',entries)};
+  $('ideaText').focus();
 
- div.querySelector('button').onclick=()=>{entries=entries.filter(x=>x.id!==e.id);put('entries',entries);render()};
+ }else if(type==='expense'){
 
- dailyList.append(div);
+  page('more',document.querySelector('[data-page="more"]'));sub('finance');
 
- });
+  $('moneyType').value='out';$('moneyDate').value=todayKey();
 
-}
+  $('moneyName').focus();
 
-function changeMonth(n){month.setMonth(month.getMonth()+n);renderMonth()}
+ }else{
 
-function renderMonth(){
+  page('tasks',document.querySelector('[data-page="tasks"]'));
 
- monthLabel.textContent=month.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
-
- calendar.innerHTML='';
-
- ['D','S','T','Q','Q','S','S'].forEach(x=>{let d=document.createElement('div');d.textContent=x;d.className='muted';calendar.append(d)});
-
- let first=new Date(month.getFullYear(),month.getMonth(),1).getDay();
-
- for(let i=0;i<first;i++)calendar.append(document.createElement('div'));
-
- let count=new Date(month.getFullYear(),month.getMonth()+1,0).getDate();
-
- for(let i=1;i<=count;i++){
-
- let d=new Date(month.getFullYear(),month.getMonth(),i),el=document.createElement('div');
-
- el.className='day';el.textContent=i;
-
- if(dateKey(d)===dateKey(new Date()))el.classList.add('today');
-
- if(entries.some(e=>e.date===dateKey(d)))el.classList.add('has');
-
- el.onclick=()=>{selected=d;show('agenda',document.querySelector('nav button'))};
-
- calendar.append(el);
+  $('ideaText').focus();
 
  }
 
- let key=month.getFullYear()+'-'+month.getMonth();
+}
 
- monthlyGoals.value=get('goals_'+key,'');monthlyNotes.value=get('notes_'+key,'');
+function openEntry(kind){
+
+ let title=prompt(kind==='task'?'Qual tarefa deseja adicionar?':'Qual compromisso deseja adicionar?');
+
+ if(!title)return;
+
+ let date=prompt('Data (AAAA-MM-DD)',localDate(selected));
+
+ if(!date)return;
+
+ let time=prompt('Horário (opcional)','');
+
+ entries.push({id:Date.now(),date,time,title,note:'',kind,done:false,category:kind==='task'?'Pessoal':'Pessoal'});
+
+ put('entries',entries);renderAll();
 
 }
 
-function saveGoals(){put('goals_'+month.getFullYear()+'-'+month.getMonth(),monthlyGoals.value);alert('Metas salvas!')}
+function renderHome(){
 
-function saveNotes(){put('notes_'+month.getFullYear()+'-'+month.getMonth(),monthlyNotes.value);alert('Notas salvas!')}
+ let d=new Date(),key=todayKey();
 
-function addMoney(){
+ $('todayLong').textContent=d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 
- let name=moneyName.value.trim(),value=Number(moneyValue.value);
+ let list=entries.filter(e=>e.date===key).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
 
- if(!name||!value)return alert('Preencha a descrição e o valor.');
+ $('homeList').innerHTML=list.map(e=>entryHTML(e)).join('');
 
- money.push({id:Date.now(),name,value,type:moneyType.value,category:moneyCategory.value});
+ $('homeEmpty').style.display=list.length?'none':'block';
 
- put('money',money);moneyName.value='';moneyValue.value='';renderFinance();
+ bindEntries();
 
 }
 
-function brl(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
+function entryHTML(e){
 
-function renderFinance(){
+ let cat=categories.find(c=>c.name===e.category);
 
- let inc=money.filter(x=>x.type==='in').reduce((s,x)=>s+x.value,0);
+ return `<div class="item ${e.kind==='task'?'task':''}" draggable="true" data-id="${e.id}">
 
- let out=money.filter(x=>x.type==='out').reduce((s,x)=>s+x.value,0);
+ <input type="checkbox" ${e.done?'checked':''} onchange="toggleEntry(${e.id},this.checked)">
 
- balance.textContent=brl(inc-out);income.textContent=brl(inc);expense.textContent=brl(out);
+ <div class="info"><strong>${safe(e.time||'Sem horário')} · ${safe(e.title)}</strong>
 
- moneyList.innerHTML='';
+ <small>${safe(e.kind==='task'?'Tarefa':'Compromisso')} · ${safe(e.category||'Pessoal')} ${safe(e.note||'')}</small></div>
 
- money.slice().reverse().forEach(x=>{
+ <button class="secondary" onclick="editEntry(${e.id})">✎</button>
 
- let d=document.createElement('div');d.className='item '+(x.type==='in'?'task':'event');
+ <button class="secondary" onclick="deleteEntry(${e.id})">×</button></div>`;
 
- d.innerHTML=`<div style="flex:1"><strong>${escapeHtml(x.name)}</strong><small>${escapeHtml(x.category)}</small></div><strong>${x.type==='in'?'+':'−'} ${brl(x.value)}</strong><button class="secondary">×</button>`;
+}
 
- d.querySelector('button').onclick=()=>{money=money.filter(y=>y.id!==x.id);put('money',money);renderFinance()};
+function bindEntries(){
 
- moneyList.append(d);
+ document.querySelectorAll('[data-id]').forEach(el=>{
+
+  el.ondragstart=ev=>ev.dataTransfer.setData('text/plain',el.dataset.id);
+
+  el.ondragover=ev=>ev.preventDefault();
+
+  el.ondrop=ev=>{ev.preventDefault();let id=Number(ev.dataTransfer.getData('text/plain'));let e=entries.find(x=>x.id===id);if(e){e.date=el.dataset.date||e.date;put('entries',entries);renderAgenda()}};
 
  });
 
 }
 
-function addHabit(){let n=habitName.value.trim();if(!n)return;
+function toggleEntry(id,v){let e=entries.find(x=>x.id===id);if(e){e.done=v;put('entries',entries)}}
 
- habits.push({id:Date.now(),name:n,days:{}});put('habits',habits);habitName.value='';renderHabits()}
+function deleteEntry(id){if(confirm('Excluir este item?')){entries=entries.filter(e=>e.id!==id);put('entries',entries);renderAll()}}
+
+function editEntry(id){
+
+ let e=entries.find(x=>x.id===id);if(!e)return;
+
+ let t=prompt('Editar título',e.title);if(t===null)return;
+
+ e.title=t;put('entries',entries);renderAll();
+
+}
+
+function setView(v){view=v;renderAgenda()}
+
+function moveDate(n){
+
+ if(view==='month')selected.setMonth(selected.getMonth()+n);
+
+ else if(view==='week')selected.setDate(selected.getDate()+n*7);
+
+ else selected.setDate(selected.getDate()+n);
+
+ renderAgenda();
+
+}
+
+function goToday(){selected=new Date();renderAgenda()}
+
+function renderAgenda(){
+
+ let key=localDate(selected);
+
+ $('agendaLabel').textContent=selected.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+
+ let html='';
+
+ if(view==='month'){
+
+  let first=new Date(selected.getFullYear(),selected.getMonth(),1),count=new Date(selected.getFullYear(),selected.getMonth()+1,0).getDate();
+
+  html='<div class="calendar">'+['D','S','T','Q','Q','S','S'].map(x=>`<div class="weekday">${x}</div>`).join('');
+
+  for(let i=0;i<first.getDay();i++)html+='<div></div>';
+
+  for(let i=1;i<=count;i++){
+
+   let d=new Date(selected.getFullYear(),selected.getMonth(),i),k=localDate(d),items=entries.filter(e=>e.date===k);
+
+   html+=`<div class="day ${k===todayKey()?'today':''}" onclick="selected=new Date('${k}T12:00:00');view='day';renderAgenda()">${i}<div class="dots">${items.slice(0,4).map(e=>'<i class="dot"></i>').join('')}</div></div>`;
+
+  }
+
+  html+='</div>';
+
+  $('agendaCalendar').innerHTML=html;$('agendaList').innerHTML='<p class="muted">Selecione um dia para ver seus compromissos.</p>';return;
+
+ }
+
+ $('agendaCalendar').innerHTML='';
+
+ let days=[];
+
+ if(view==='week'){
+
+  let start=new Date(selected);start.setDate(start.getDate()-start.getDay());
+
+  for(let i=0;i<7;i++){let d=new Date(start);d.setDate(start.getDate()+i);days.push(d)}
+
+  $('agendaLabel').textContent=days[0].toLocaleDateString('pt-BR',{day:'numeric',month:'short'})+' – '+days[6].toLocaleDateString('pt-BR',{day:'numeric',month:'short'});
+
+ }else days=[new Date(selected)];
+
+ $('agendaList').innerHTML=days.map(d=>{
+
+  let k=localDate(d),items=entries.filter(e=>e.date===k).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+
+  return `<div class="card" data-date="${k}" ondragover="event.preventDefault()" ondrop="dropDay(event,'${k}')">
+
+   <h3>${d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}</h3>
+
+   ${items.length?items.map(e=>entryHTML(e)).join(''):'<p class="muted">Dia livre.</p>'}
+
+   <button class="secondary" onclick="selected=new Date('${k}T12:00:00');openEntry('event')">+ Adicionar</button></div>`;
+
+ }).join('');
+
+ bindEntries();
+
+}
+
+function dropDay(ev,k){ev.preventDefault();let id=Number(ev.dataTransfer.getData('text/plain'));let e=entries.find(x=>x.id===id);if(e){e.date=k;put('entries',entries);renderAgenda()}}
+
+function addTask(){
+
+ let title=$('taskTitle').value.trim();if(!title)return alert('Digite a tarefa.');
+
+ entries.push({id:Date.now(),date:$('taskDate').value||todayKey(),time:$('taskTime').value,title,note:'',kind:'task',done:false,category:$('taskCategory').value});
+
+ put('entries',entries);$('taskTitle').value='';renderTasks();
+
+}
+
+function renderTasks(){
+
+ $('taskCategory').innerHTML=categories.map(c=>`<option>${safe(c.name)}</option>`).join('');
+
+ let list=entries.filter(e=>e.kind==='task').sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+
+ $('taskList').innerHTML=list.length?list.map(e=>`<div class="item task"><input type="checkbox" ${e.done?'checked':''} onchange="toggleEntry(${e.id},this.checked);renderTasks()"><div class="info"><strong>${safe(e.title)}</strong><small>${safe(e.date)} ${safe(e.time||'')}</small></div><button class="secondary" onclick="deleteEntry(${e.id});renderTasks()">×</button></div>`).join(''):'<p class="muted">Nenhuma tarefa cadastrada.</p>';
+
+ $('ideaList').innerHTML=ideas.map(i=>`<div class="item"><div class="info">${safe(i.text)}</div><button class="secondary" onclick="ideas=ideas.filter(x=>x.id!==${i.id});put('ideas',ideas);renderTasks()">×</button></div>`).join('');
+
+}
+
+function addIdea(){let t=$('ideaText').value.trim();if(!t)return;ideas.push({id:Date.now(),text:t});put('ideas',ideas);$('ideaText').value='';renderTasks()}
+
+function addHabit(){let n=$('habitName').value.trim();if(!n)return;habits.push({id:Date.now(),name:n,days:{}});put('habits',habits);$('habitName').value='';renderHabits()}
 
 function renderHabits(){
 
- habitList.innerHTML='';
-
- habits.forEach(h=>{
-
- let d=document.createElement('div');d.className='item task';
-
- let checked=!!h.days[dateKey(new Date())];
-
- d.innerHTML=`<input type="checkbox" ${checked?'checked':''}><div style="flex:1">${escapeHtml(h.name)}</div><button class="secondary">×</button>`;
-
- d.querySelector('input').onchange=e=>{h.days[dateKey(new Date())]=e.target.checked;put('habits',habits)};
-
- d.querySelector('button').onclick=()=>{habits=habits.filter(x=>x.id!==h.id);put('habits',habits);renderHabits()};
-
- habitList.append(d);
-
- });
+ $('habitList').innerHTML=habits.map(h=>`<div class="item task"><input type="checkbox" ${h.days?.[todayKey()]?'checked':''} onchange="habitToggle(${h.id},this.checked)"><div class="info"><strong>${safe(h.name)}</strong><small>${Object.values(h.days||{}).filter(Boolean).length} dias concluídos</small></div><button class="secondary" onclick="habits=habits.filter(x=>x.id!==${h.id});put('habits',habits);renderHabits()">×</button></div>`).join('')||'<p class="muted">Adicione seu primeiro hábito.</p>';
 
 }
 
-function addGayaEvent(){
+function habitToggle(id,v){let h=habits.find(x=>x.id===id);h.days=h.days||{};h.days[todayKey()]=v;put('habits',habits);renderHabits()}
 
- let n=gayaEvent.value.trim();if(!n)return;
+function addMoney(){
 
- gaya.push({id:Date.now(),name:n,date:gayaDate.value,detail:gayaDetail.value});
+ let name=$('moneyName').value.trim(),value=Number($('moneyValue').value);
 
- put('gayaEvents',gaya);gayaEvent.value='';gayaDetail.value='';renderGaya();
+ if(!name||!value)return alert('Preencha descrição e valor.');
+
+ money.push({id:Date.now(),name,value,type:$('moneyType').value,category:$('moneyCategory').value,date:$('moneyDate').value||todayKey(),scope:financeScope});
+
+ put('money',money);$('moneyName').value='';$('moneyValue').value='';renderFinance();
+
+}
+
+function renderFinance(){
+
+ let list=money.filter(x=>(x.scope||'personal')===financeScope);
+
+ let inc=list.filter(x=>x.type==='in').reduce((s,x)=>s+x.value,0),out=list.filter(x=>x.type==='out').reduce((s,x)=>s+x.value,0);
+
+ $('balance').textContent=brl(inc-out);$('income').textContent=brl(inc);$('expense').textContent=brl(out);
+
+ $('moneyList').innerHTML=list.slice().reverse().map(x=>`<div class="item ${x.type==='in'?'task':''}"><div class="info"><strong>${safe(x.name)}</strong><small>${safe(x.category)} · ${safe(x.date||'')}</small></div><strong>${x.type==='in'?'+':'−'}${brl(x.value)}</strong><button class="secondary" onclick="money=money.filter(y=>y.id!==${x.id});put('money',money);renderFinance()">×</button></div>`).join('')||'<p class="muted">Nenhum lançamento.</p>';
+
+}
+
+function addContent(){
+
+ let title=$('contentTitle').value.trim();if(!title)return alert('Digite o título.');
+
+ contents.push({id:Date.now(),title,profile:$('contentProfile').value,format:$('contentFormat').value,status:$('contentStatus').value,date:$('contentDate').value,channel:$('contentChannel').value,caption:$('contentCaption').value});
+
+ put('contents',contents);$('contentTitle').value='';$('contentCaption').value='';renderContents();
+
+}
+
+function renderContents(){
+
+ let filter=$('contentFilter').value;
+
+ let list=contents.filter(c=>filter==='Todos'||c.profile===filter).sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+
+ $('contentList').innerHTML=list.map(c=>`<div class="item"><div class="info"><strong>${safe(c.title)}</strong><small>${safe(c.profile)} · ${safe(c.format)} · ${safe(c.date||'Sem data')}</small><small>${safe(c.status)} · ${safe(c.channel)}</small><small>${safe(c.caption)}</small></div><button class="secondary" onclick="deleteContent(${c.id})">×</button></div>`).join('')||'<p class="muted">Nenhum conteúdo planejado.</p>';
+
+}
+
+function deleteContent(id){contents=contents.filter(c=>c.id!==id);put('contents',contents);renderContents()}
+
+function addGaya(){
+
+ let n=$('gayaEvent').value.trim();if(!n)return;
+
+ gaya.push({id:Date.now(),name:n,date:$('gayaDate').value,detail:$('gayaDetail').value});
+
+ put('gayaEvents',gaya);$('gayaEvent').value='';$('gayaDetail').value='';renderGaya();
 
 }
 
 function renderGaya(){
 
- gayaList.innerHTML='';
+ $('gayaGoals').value=get('gayaGoals','');$('gayaIdeas').value=get('gayaIdeas','');
 
- gaya.forEach(e=>{let d=document.createElement('div');d.className='item event';
-
- d.innerHTML=`<div style="flex:1"><strong>${escapeHtml(e.name)}</strong><small>${e.date||''} ${escapeHtml(e.detail||'')}</small></div><button class="secondary">×</button>`;
-
- d.querySelector('button').onclick=()=>{gaya=gaya.filter(x=>x.id!==e.id);put('gayaEvents',gaya);renderGaya()};
-
- gayaList.append(d);
-
- });
-
- gayaGoals.value=get('gayaGoals','');gayaIdeas.value=get('gayaIdeas','');
+ $('gayaList').innerHTML=gaya.map(e=>`<div class="item"><div class="info"><strong>${safe(e.name)}</strong><small>${safe(e.date)} ${safe(e.detail)}</small></div><button class="secondary" onclick="gaya=gaya.filter(x=>x.id!==${e.id});put('gayaEvents',gaya);renderGaya()">×</button></div>`).join('');
 
 }
 
-function saveGaya(){put('gayaGoals',gayaGoals.value);alert('Planejamento salvo!')}
+function saveText(id){put(id,$(id).value);alert('Salvo!')}
 
-function saveIdeas(){put('gayaIdeas',gayaIdeas.value);alert('Ideias salvas!')}
+function saveGoal(){put('goal_'+$('goalMonth').value,$('goalText').value);alert('Metas salvas!')}
 
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addCategory(){
 
-function render(){renderAgenda();renderMonth();renderFinance();renderHabits();renderGaya()}
+ let name=$('categoryName').value.trim();if(!name)return;
 
-render();
+ categories.push({name,color:$('categoryColor').value});put('categories',categories);$('categoryName').value='';renderCategories();
+
+}
+
+function renderCategories(){
+
+ $('categoryList').innerHTML=categories.map(c=>`<div class="item"><span class="dot" style="width:12px;height:12px;background:${safe(c.color)}"></span><div class="info">${safe(c.name)}</div></div>`).join('');
+
+}
+
+function changeAccent(){document.documentElement.style.setProperty('--rose',$('accent').value);put('accent',$('accent').value)}
+
+function exportData(){
+
+ let data={entries,money,habits,gaya,contents,ideas,categories};
+
+ let a=document.createElement('a'),blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+
+ a.href=URL.createObjectURL(blob);a.download='planner-lf-backup.json';a.click();URL.revokeObjectURL(a.href);
+
+}
+
+function renderAll(){renderHome();renderAgenda();renderTasks();renderHabits()}
+
+function init(){
+
+ $('taskDate').value=todayKey();$('moneyDate').value=todayKey();
+
+ $('todayLong').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+
+ let accent=get('accent','#bd8793');$('accent').value=accent;document.documentElement.style.setProperty('--rose',accent);
+
+ renderAll();
+
+}
+
+init();
 
 </script>
 
