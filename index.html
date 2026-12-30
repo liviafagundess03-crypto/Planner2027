@@ -1,753 +1,389 @@
 <!DOCTYPE html>
-
 <html lang="pt-BR">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-
 <meta name="theme-color" content="#fcf7f7">
-
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
 <title>Planner LF 2027</title>
-
 <style>
-
 :root{--rose:#bd8793;--pink:#f4e7e9;--bg:#fcf8f7;--text:#51474a;--muted:#9b898d;--white:#fff;--green:#e5eee7;--sage:#789681;--line:#f0e5e6;--beige:#e9dfcf;--beige-dark:#d8c9b4;--beige-text:#76634f}
-
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:90px}
-
 header{background:white;padding:17px 20px 12px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
-
 .brand{font:30px Georgia,serif;color:var(--rose)}.brand small{display:block;font:9px sans-serif;letter-spacing:2px;color:var(--muted)}
-
 .plus{border:0;background:var(--pink);color:var(--rose);width:43px;height:43px;border-radius:50%;font-size:27px}
-
 main{max-width:760px;margin:auto;padding:16px}.page{display:none}.page.active{display:block}h2{font:29px Georgia,serif;font-weight:400;margin:15px 0}h3{font-size:16px;margin:5px 0 13px}p{line-height:1.5}
-
 .card{background:white;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 3px 15px #76545a09}.muted{color:var(--muted);font-size:13px}
-
 .row{display:flex;gap:8px;align-items:center}.row>*{min-width:0;flex:1}button,select,input,textarea{font:inherit}button{cursor:pointer}
-
 .primary{border:0;background:var(--rose);color:white;border-radius:22px;padding:11px 16px;margin:5px 0}.secondary{border:0;background:var(--pink);color:#80666c;border-radius:20px;padding:8px 12px;margin:3px;font-size:13px}
-
 .danger{background:#f8e8e8;color:#a45f68}.smallbtn{padding:6px 9px;font-size:12px}
-
 input,select,textarea{width:100%;padding:11px;margin:5px 0;border:1px solid var(--line);border-radius:11px;background:white;color:var(--text)}textarea{min-height:72px;resize:vertical}label{font-size:12px;color:var(--muted);display:block;margin-top:8px}
-
 .item{padding:12px;border-radius:13px;margin:8px 0;display:flex;gap:8px;align-items:center;background:#f8f1f2}.item.task{background:var(--green)}.item input[type=checkbox]{width:19px;height:19px;flex:none}.item .info{flex:1;min-width:0;overflow-wrap:anywhere}.item small{display:block;color:var(--muted);margin-top:4px}.item button{flex:none}
-
 nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 3px calc(8px + env(safe-area-inset-bottom));z-index:10}
-
 nav button{border:0;background:none;color:var(--muted);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px}nav button span{font-size:20px}nav button.active{color:var(--rose)}
-
 .tabs{display:flex;gap:5px;overflow:auto;margin:10px 0}.tabs button{white-space:nowrap}.selected{background:var(--rose)!important;color:white!important}
-
 .monthgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}.monthgrid div{min-height:42px;padding:7px 2px;border-radius:9px;font-size:12px}.monthgrid .day{background:white}.monthgrid .today{background:var(--pink);font-weight:bold;color:var(--rose)}.monthgrid .has{border-bottom:3px solid var(--sage)}
-
 .hidden{display:none!important}.beige{background:var(--beige)!important;color:var(--beige-text)!important}.beige .muted{color:#8a7866}
-
 .modal{position:fixed;inset:0;background:#0006;z-index:20;display:flex;align-items:flex-end;justify-content:center}.modalbox{background:var(--bg);width:100%;max-width:650px;max-height:90vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px}.modalhead{display:flex;justify-content:space-between;align-items:center}.close{border:0;background:none;font-size:25px;color:var(--muted)}
-
 .pill{display:inline-block;background:var(--pink);padding:4px 9px;border-radius:20px;font-size:11px;margin:2px}.empty{text-align:center;color:var(--muted);padding:22px}.checkline{display:flex;align-items:center;gap:8px}.checkline input{width:auto}
-
 @media(min-width:650px){.modal{align-items:center}.modalbox{border-radius:22px}.monthgrid div{min-height:58px}}
-
 </style>
-
 </head>
-
 <body>
-
 <header>
-
 <div class="brand">Planner LF <small>ORGANIZE SUA VIDA COM LEVEZA</small></div>
-
 <button class="plus" onclick="openQuick()">+</button>
-
 </header>
-
 <main>
-
 <section id="home" class="page active">
-
 <h2>Olá! ✨</h2>
-
 <p class="muted" id="todayLabel"></p>
-
 <div class="card">
-
 <div class="row"><h3>Minha agenda de hoje</h3><button class="secondary smallbtn" onclick="go('agenda')">Ver agenda</button></div>
-
 <div id="homeAgenda"></div>
-
 </div>
-
 <div class="card">
-
 <div class="row"><h3>Tarefas do dia</h3><button class="secondary smallbtn" onclick="openTask()">+ Tarefa</button></div>
-
 <div id="homeTasks"></div>
-
 </div>
-
 <div class="card">
-
 <h3>Revisão semanal</h3>
-
 <p class="muted">Reserve um momento no domingo para organizar a próxima semana.</p>
-
 <button class="secondary" onclick="weeklyReview()">Fazer revisão semanal</button>
-
 </div>
-
 </section>
 
 <section id="agenda" class="page">
-
 <h2>Agenda</h2>
-
 <div class="tabs">
-
 <button class="secondary" id="viewDay" onclick="setView('day')">Dia</button>
-
 <button class="secondary" id="viewWeek" onclick="setView('week')">Semana</button>
-
 <button class="secondary" id="viewMonth" onclick="setView('month')">Mês</button>
-
 </div>
-
 <div class="row">
-
 <button class="secondary" onclick="moveDate(-1)">‹</button>
-
 <strong id="agendaPeriod" style="text-align:center"></strong>
-
 <button class="secondary" onclick="moveDate(1)">›</button>
-
 </div>
-
 <div id="agendaCalendar" class="card"></div>
-
 <div class="row">
-
 <button class="primary" onclick="openEvent()">+ Compromisso</button>
-
 <button class="secondary" onclick="openTask()">+ Tarefa</button>
-
 </div>
-
 <div class="card">
-
 <h3>Compromissos e tarefas</h3>
-
 <div id="agendaItems"></div>
-
 </div>
-
 <div class="card">
-
 <h3>Categorias da agenda</h3>
-
 <div id="agendaCategories"></div>
-
 <button class="secondary" onclick="addAgendaCategory()">+ Nova categoria</button>
-
 </div>
-
 </section>
 
 <section id="tasks" class="page">
-
 <h2>Minhas tarefas</h2>
-
 <p class="muted">Aqui ficam suas tarefas sem data definida e as que você adiou.</p>
-
 <button class="primary" onclick="openTask()">+ Nova tarefa</button>
-
 <div id="taskList"></div>
-
 <div class="card">
-
 <h3>Ideias e anotações</h3>
-
 <textarea id="ideaText" placeholder="Anote uma ideia para não esquecer..."></textarea>
-
 <button class="secondary" onclick="saveIdea()">Salvar ideia</button>
-
 <div id="ideaList"></div>
-
 </div>
-
 </section>
 
 <section id="habits" class="page">
-
 <h2>Hábitos</h2>
-
 <p class="muted">Pequenas constâncias fazem diferença.</p>
-
 <button class="primary" onclick="addHabit()">+ Novo hábito</button>
-
 <div id="habitList"></div>
-
 </section>
 
 <section id="finance" class="page">
-
 <h2>Financeiro</h2>
-
 <div class="tabs">
-
 <button class="secondary selected" id="finPersonal" onclick="setFinanceArea('personal')">Pessoal</button>
-
 <button class="secondary" id="finGaya" onclick="setFinanceArea('gaya')">Gaya</button>
-
 </div>
-
 <div class="card">
-
 <div class="row"><div><span class="muted">Receitas</span><h3 id="finIncome">R$ 0,00</h3></div><div><span class="muted">Despesas</span><h3 id="finExpense">R$ 0,00</h3></div><div><span class="muted">Saldo</span><h3 id="finBalance">R$ 0,00</h3></div></div>
-
 </div>
-
 <div class="card">
-
 <h3>Lançamentos</h3>
-
 <div class="row">
-
 <input type="month" id="finMonth" onchange="renderFinance()">
-
 <select id="finType" onchange="renderFinance()"><option value="">Todos</option><option value="income">Receitas</option><option value="expense">Despesas</option></select>
-
 </div>
-
 <input id="finSearch" placeholder="Buscar gasto, descrição ou categoria..." oninput="renderFinance()">
-
 <select id="finCategoryFilter" onchange="renderFinance()"><option value="">Todas as categorias</option></select>
-
 <button class="primary" onclick="openMoney()">+ Novo lançamento</button>
-
 <div id="moneyList"></div>
-
 </div>
-
 <div class="card">
-
 <h3>Categorias financeiras</h3>
-
 <p class="muted">Você pode criar, editar e excluir categorias separadamente para cada área.</p>
-
 <div id="financeCategories"></div>
-
 <button class="secondary" onclick="addFinanceCategory()">+ Nova categoria</button>
-
 </div>
-
 </section>
 
 <section id="contents" class="page">
-
 <h2>Conteúdos</h2>
-
 <div class="tabs">
-
 <button class="secondary selected" id="contentGaya" onclick="setContentArea('gaya')">Gaya</button>
-
 <button class="secondary" id="contentPersonal" onclick="setContentArea('personal')">Instagram pessoal</button>
-
 </div>
-
 <div class="card beige" id="contentCard">
-
 <h3>Planejamento de conteúdo</h3>
-
 <p class="muted">Organize ideias, datas e status das publicações.</p>
-
 <button class="secondary" onclick="openContent()">+ Novo conteúdo</button>
-
 <div id="contentList"></div>
-
 </div>
-
 </section>
 
 <section id="gaya" class="page">
-
 <h2>Gaya</h2>
-
 <div class="card beige">
-
 <h3>Metas e planejamento</h3>
-
 <textarea id="gayaGoalText" placeholder="Metas da Gaya..."></textarea>
-
 <button class="secondary" onclick="saveGayaGoal()">Salvar metas</button>
-
 </div>
-
 <div class="card beige">
-
 <h3>Eventos</h3>
-
 <button class="secondary" onclick="openGayaEvent()">+ Novo evento</button>
-
 <div id="gayaEventList"></div>
-
 </div>
-
 <div class="card beige">
-
 <h3>Ideias Gaya</h3>
-
 <textarea id="gayaIdeaText" placeholder="Ideias, parcerias e possibilidades..."></textarea>
-
 <button class="secondary" onclick="saveGayaIdea()">Salvar ideia</button>
-
 <div id="gayaIdeaList"></div>
-
 </div>
-
 </section>
 
 <section id="search" class="page">
-
 <h2>Buscar</h2>
-
 <p class="muted">Encontre compromissos, tarefas, lançamentos, conteúdos e ideias.</p>
-
 <input id="globalSearch" placeholder="O que você procura?" oninput="renderSearch()">
-
 <div class="tabs">
-
 <button class="secondary selected" data-search="all" onclick="setSearchType('all')">Tudo</button>
-
 <button class="secondary" data-search="entries" onclick="setSearchType('entries')">Agenda</button>
-
 <button class="secondary" data-search="money" onclick="setSearchType('money')">Financeiro</button>
-
 <button class="secondary" data-search="contents" onclick="setSearchType('contents')">Conteúdos</button>
-
 <button class="secondary" data-search="ideas" onclick="setSearchType('ideas')">Ideias</button>
-
 </div>
-
 <div id="searchResults"></div>
-
 </section>
 
 <section id="settings" class="page">
-
 <h2>Configurações</h2>
-
 <div class="card">
-
 <h3>Personalização</h3>
-
 <label>Cor principal</label>
-
 <input type="color" id="accentColor" onchange="setAccent(this.value)">
-
 <p class="muted">A área Gaya mantém a identidade bege.</p>
-
 </div>
-
 <div class="card">
-
 <h3>Lembretes e notificações</h3>
-
 <label class="checkline"><input type="checkbox" id="notificationsEnabled" onchange="saveSettings()"> Ativar notificações enquanto o Planner estiver aberto</label>
-
 <label>Antecedência dos lembretes</label>
-
 <select id="reminderMinutes" onchange="saveSettings()"><option value="5">5 minutos</option><option value="15">15 minutos</option><option value="30">30 minutos</option><option value="60">1 hora</option><option value="1440">1 dia</option></select>
-
 <label class="checkline"><input type="checkbox" id="weeklyReminder" onchange="saveSettings()"> Lembrete de revisão semanal aos domingos</label>
-
 <button class="secondary" onclick="requestNotifications()">Permitir notificações</button>
-
 <p class="muted">Os lembretes funcionam com o Planner aberto. Para notificações confiáveis com o aplicativo fechado, será necessária uma configuração adicional de notificações push.</p>
-
 </div>
-
 <div class="card">
-
 <h3>Backup dos dados</h3>
-
 <p class="muted">Exporte seus dados regularmente para não perdê-los ao trocar de aparelho ou navegador.</p>
-
 <button class="primary" onclick="exportData()">Exportar backup</button>
-
 <label>Restaurar backup</label>
-
 <input type="file" id="importFile" accept="application/json" onchange="importData(event)">
-
 </div>
-
 <div class="card">
-
 <h3>Lixeira</h3>
-
 <p class="muted">Itens excluídos ficam disponíveis para restauração por até 30 dias.</p>
-
 <div id="trashList"></div>
-
 </div>
-
 </section>
-
 </main>
 
 <nav>
-
 <button class="active" data-page="home" onclick="go('home')"><span>⌂</span>Início</button>
-
 <button data-page="agenda" onclick="go('agenda')"><span>▦</span>Agenda</button>
-
 <button data-page="tasks" onclick="go('tasks')"><span>☑</span>Tarefas</button>
-
 <button data-page="finance" onclick="go('finance')"><span>R$</span>Financeiro</button>
-
 <button data-page="search" onclick="go('search')"><span>⌕</span>Buscar</button>
-
 <button data-page="settings" onclick="go('settings')"><span>⚙</span>Mais</button>
-
 </nav>
-
 <div id="modalRoot"></div>
 
 <script>
-
 const $=id=>document.getElementById(id);
-
 const load=(key,def)=>{try{return JSON.parse(localStorage.getItem(key))??def}catch(e){return def}};
-
 const save=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
-
 let entries=load('entries',[]),money=load('money',[]),habits=load('habits',[]),gayaEvents=load('gayaEvents',[]),contents=load('contents',[]),ideas=load('ideas',[]),categories=load('categories',[]),gayaGoals=load('gayaGoals',{}),gayaIdeas=load('gayaIdeas',[]),trash=load('trash',[]),settings=load('settings',{notifications:false,reminder:15,weekly:true});
-
 let currentDate=new Date(),agendaView='month',financeArea='personal',contentArea='gaya',searchType='all',lastReminderCheck='';
-
 const todayISO=()=>{let d=new Date();return dateISO(d)};
-
 const dateISO=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-
 const parseDate=s=>{let [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
-
 const fmtDate=s=>parseDate(s).toLocaleDateString('pt-BR');
-
 const moneyFmt=n=>(Number(n)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-
 const persist=()=>{save('entries',entries);save('money',money);save('habits',habits);save('gayaEvents',gayaEvents);save('contents',contents);save('ideas',ideas);save('categories',categories);save('gayaGoals',gayaGoals);save('gayaIdeas',gayaIdeas);save('trash',trash);save('settings',settings)};
 
 function go(page){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(page).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page==='agenda')renderAgenda();if(page==='finance')renderFinance();if(page==='home')renderHome();if(page==='search')renderSearch();if(page==='settings')renderTrash();if(page==='contents')renderContents();if(page==='gaya')renderGaya();if(page==='tasks')renderTasks();if(page==='habits')renderHabits()}
-
 function modal(html){$('modalRoot').innerHTML=`<div class="modal" onclick="if(event.target===this)closeModal()"><div class="modalbox">${html}</div></div>`}
-
 function closeModal(){$('modalRoot').innerHTML=''}
-
 function saveAndRender(){persist();renderHome();renderAgenda();renderTasks();renderFinance();renderSearch();renderGaya();renderContents();renderHabits();renderTrash()}
-
 function openQuick(){modal(`<div class="modalhead"><h2>Adicionar</h2><button class="close" onclick="closeModal()">×</button></div><button class="primary" onclick="closeModal();openEvent()">Compromisso</button><button class="primary" onclick="closeModal();openTask()">Tarefa</button><button class="primary" onclick="closeModal();openMoney()">Lançamento financeiro</button><button class="primary" onclick="closeModal();openContent()">Conteúdo</button>`)}
-
 function eventCategories(){return categories.filter(c=>c.area==='agenda')}
-
 function openEvent(id=null,date=null){
-
 let e=id?entries.find(x=>x.id===id):null;
-
 modal(`<div class="modalhead"><h2>${e?'Editar':'Novo'} compromisso</h2><button class="close" onclick="closeModal()">×</button></div>
-
 <label>Título</label><input id="eTitle" value="${esc(e?.title||'')}">
-
 <label>Data</label><input id="eDate" type="date" value="${e?.date||date||dateISO(currentDate)}">
-
 <div class="row"><div><label>Início</label><input id="eStart" type="time" value="${e?.start||'09:00'}"></div><div><label>Fim</label><input id="eEnd" type="time" value="${e?.end||'10:00'}"></div></div>
-
 <label>Categoria</label><select id="eCategory">${eventCategories().map(c=>`<option ${e?.category===c.name?'selected':''}>${esc(c.name)}</option>`).join('')}</select>
-
 <label>Local</label><input id="eLocation" value="${esc(e?.location||'')}">
-
 <label>Observações</label><textarea id="eNotes">${esc(e?.notes||'')}</textarea>
-
 <label>Recorrência</label><select id="eRepeat"><option value="none">Não repetir</option><option value="daily">Todos os dias</option><option value="weekly">Toda semana</option><option value="biweekly">A cada 14 dias</option><option value="monthly">Todo mês</option><option value="yearly">Todo ano</option></select>
-
 <label>Repetir até</label><input id="eUntil" type="date" value="${e?.until||''}">
-
 <label class="checkline"><input id="eReminder" type="checkbox" ${e?.reminder?'checked':''}> Criar lembrete</label>
-
 <button class="primary" onclick="saveEvent('${e?.id||''}')">Salvar compromisso</button>${e?`<button class="secondary danger" onclick="deleteEntry('${e.id}')">Excluir compromisso</button>`:''}`);
-
 if(e)$('eRepeat').value=e.repeat||'none';
-
 }
-
 function saveEvent(id){
-
 let title=$('eTitle').value.trim(),date=$('eDate').value;if(!title||!date){alert('Preencha o título e a data.');return}
-
 let old=id?entries.find(x=>x.id===id):null;
-
 let obj={id:id||uid(),type:'event',title,date,start:$('eStart').value,end:$('eEnd').value,category:$('eCategory').value,location:$('eLocation').value,notes:$('eNotes').value,repeat:$('eRepeat').value,until:$('eUntil').value,reminder:$('eReminder').checked,done:old?.done||false,excluded:old?.excluded||[]};
-
 if(old)entries=entries.map(x=>x.id===id?obj:x);else entries.push(obj);
-
 closeModal();saveAndRender()
-
 }
-
 function openTask(id=null){
-
 let t=id?entries.find(x=>x.id===id):null;
-
 modal(`<div class="modalhead"><h2>${t?'Editar':'Nova'} tarefa</h2><button class="close" onclick="closeModal()">×</button></div>
-
 <label>O que precisa fazer?</label><input id="tTitle" value="${esc(t?.title||'')}">
-
 <label>Data (opcional — deixe em branco para ficar em Minhas tarefas)</label><input id="tDate" type="date" value="${t?.date||''}">
-
 <label>Prioridade</label><select id="tPriority"><option value="normal">Normal</option><option value="high">Alta</option><option value="low">Baixa</option></select>
-
 <label>Categoria</label><select id="tCategory"><option>Geral</option>${eventCategories().map(c=>`<option>${esc(c.name)}</option>`).join('')}</select>
-
 <label>Observações</label><textarea id="tNotes">${esc(t?.notes||'')}</textarea>
-
 <button class="primary" onclick="saveTask('${t?.id||''}')">Salvar tarefa</button>${t?`<button class="secondary danger" onclick="deleteEntry('${t.id}')">Excluir tarefa</button>`:''}`);
-
 if(t)$('tPriority').value=t.priority||'normal'
-
 }
-
 function saveTask(id){let title=$('tTitle').value.trim();if(!title){alert('Digite o nome da tarefa.');return}let old=id?entries.find(x=>x.id===id):null,obj={id:id||uid(),type:'task',title,date:$('tDate').value,start:'',end:'',priority:$('tPriority').value,category:$('tCategory').value,notes:$('tNotes').value,done:old?.done||false};if(old)entries=entries.map(x=>x.id===id?obj:x);else entries.push(obj);closeModal();saveAndRender()}
-
 function deleteEntry(id){let e=entries.find(x=>x.id===id);if(!e)return;if(!confirm('Mover este item para a lixeira?'))return;trash.push({kind:'entry',item:e,deletedAt:Date.now()});entries=entries.filter(x=>x.id!==id);closeModal();saveAndRender()}
-
 function toggleDone(id){let e=entries.find(x=>x.id===id);if(e){e.done=!e.done;saveAndRender()}}
-
 function entriesForDate(date){
-
 let out=[];for(let e of entries){if(!e.date)continue;if(e.type==='task'){if(e.date===date)out.push(e);continue}
-
 let start=parseDate(e.date),target=parseDate(date);if(target<start)continue;if(e.until&&target>parseDate(e.until))continue;
-
 let diff=Math.round((target-start)/86400000),match=e.date===date;
-
 if(e.repeat==='daily')match=true;if(e.repeat==='weekly'&&diff%7===0)match=true;if(e.repeat==='biweekly'&&diff%14===0)match=true;
-
 if(e.repeat==='monthly'&&start.getDate()===target.getDate())match=true;
-
 if(e.repeat==='yearly'&&start.getDate()===target.getDate()&&start.getMonth()===target.getMonth())match=true;
-
 if(match&&!(e.excluded||[]).includes(date))out.push({...e,occurrenceDate:date,sourceId:e.id})
-
 }return out.sort((a,b)=>(a.start||'').localeCompare(b.start||''))
-
 }
-
 function renderHome(){
-
 let d=todayISO();$('todayLabel').textContent=parseDate(d).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-
 let list=entriesForDate(d);$('homeAgenda').innerHTML=list.filter(x=>x.type==='event').map(itemHTML).join('')||'<div class="empty">Nenhum compromisso para hoje.</div>';
-
 $('homeTasks').innerHTML=list.filter(x=>x.type==='task').map(itemHTML).join('')||'<div class="empty">Nenhuma tarefa para hoje.</div>'
-
 }
-
 function itemHTML(e){return `<div class="item ${e.type==='task'?'task':''}"><input type="checkbox" ${e.done?'checked':''} onchange="toggleDone('${e.id}')"><div class="info"><strong>${esc(e.title)}</strong><small>${e.type==='event'?[e.start,e.end].filter(Boolean).join(' – ')+' · '+esc(e.category||'') : (e.priority==='high'?'Prioridade alta · ':'')+'Tarefa'} ${e.location?'· '+esc(e.location):''}</small></div><button class="secondary smallbtn" onclick="${e.type==='task'?`openTask('${e.id}')`:`openEvent('${e.id}')`}">Editar</button></div>`}
-
 function setView(v){agendaView=v;renderAgenda()}
-
 function moveDate(n){if(agendaView==='month')currentDate.setMonth(currentDate.getMonth()+n);else currentDate.setDate(currentDate.getDate()+n*(agendaView==='week'?7:1));renderAgenda()}
-
 function renderAgenda(){
-
 ['day','week','month'].forEach(v=>$('view'+v[0].toUpperCase()+v.slice(1)).classList.toggle('selected',agendaView===v));
-
 let y=currentDate.getFullYear(),m=currentDate.getMonth(),d=dateISO(currentDate);
-
 $('agendaPeriod').textContent=agendaView==='month'?currentDate.toLocaleDateString('pt-BR',{month:'long',year:'numeric'}):agendaView==='day'?currentDate.toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'}):`Semana de ${fmtDate(dateISO(weekStart(currentDate)))}`;
-
 let html='';
-
 if(agendaView==='month'){
-
 let first=new Date(y,m,1),offset=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate();html='<div class="monthgrid">'+['S','T','Q','Q','S','S','D'].map(x=>`<div><b>${x}</b></div>`).join('');
-
 for(let i=0;i<offset;i++)html+='<div></div>';
-
 for(let n=1;n<=days;n++){let ds=dateISO(new Date(y,m,n)),has=entriesForDate(ds).length;html+=`<div class="day ${ds===todayISO()?'today':''} ${has?'has':''}" onclick="selectAgendaDate('${ds}')">${n}</div>`}html+='</div>';
-
 }else if(agendaView==='day'){html=entriesForDate(d).map(itemHTML).join('')||'<div class="empty">Dia livre por aqui.</div>'}
-
 else{let st=weekStart(currentDate);for(let i=0;i<7;i++){let dt=new Date(st);dt.setDate(dt.getDate()+i);let ds=dateISO(dt);html+=`<div style="margin:9px 0"><strong>${dt.toLocaleDateString('pt-BR',{weekday:'short',day:'numeric',month:'short'})}</strong>${entriesForDate(ds).map(itemHTML).join('')||'<p class="muted">Sem compromissos</p>'}</div>`}}
-
 $('agendaCalendar').innerHTML=html;
-
 $('agendaItems').innerHTML=entriesForDate(d).map(itemHTML).join('')||'<div class="empty">Nenhum item neste dia.</div>';
-
 $('agendaCategories').innerHTML=eventCategories().map(c=>`<div class="item"><span class="info">${esc(c.name)}</span><button class="secondary smallbtn" onclick="editAgendaCategory('${c.id}')">Editar</button><button class="secondary danger smallbtn" onclick="deleteAgendaCategory('${c.id}')">Excluir</button></div>`).join('')
-
 }
-
 function weekStart(d){let x=new Date(d);x.setDate(x.getDate()-((x.getDay()+6)%7));x.setHours(0,0,0,0);return x}
-
 function selectAgendaDate(s){currentDate=parseDate(s);agendaView='day';renderAgenda()}
-
 function addAgendaCategory(){let name=prompt('Nome da categoria:');if(!name?.trim())return;categories.push({id:uid(),area:'agenda',name:name.trim()});saveAndRender()}
-
 function editAgendaCategory(id){let c=categories.find(x=>x.id===id);let n=prompt('Editar categoria:',c.name);if(n?.trim()){c.name=n.trim();saveAndRender()}}
-
 function deleteAgendaCategory(id){let c=categories.find(x=>x.id===id);if(!confirm(`Excluir a categoria ${c.name}?`))return;categories=categories.filter(x=>x.id!==id);saveAndRender()}
-
 function renderTasks(){let list=entries.filter(x=>x.type==='task'&&!x.date&&!x.done);$('taskList').innerHTML=list.map(itemHTML).join('')||'<div class="empty">Nenhuma tarefa sem data.</div>'; $('ideaList').innerHTML=ideas.map((x,i)=>`<div class="item"><div class="info">${esc(x.text)}</div><button class="secondary danger smallbtn" onclick="deleteIdea(${i})">Excluir</button></div>`).join('')}
-
 function saveIdea(){let t=$('ideaText').value.trim();if(!t)return;ideas.push({text:t});$('ideaText').value='';saveAndRender()}
-
 function deleteIdea(i){ideas.splice(i,1);saveAndRender()}
-
 function renderHabits(){$('habitList').innerHTML=habits.map(h=>`<div class="item"><div class="info"><strong>${esc(h.name)}</strong><small>${h.done?.[todayISO()]?'Feito hoje':'Ainda não marcado hoje'}</small></div><button class="secondary" onclick="toggleHabit('${h.id}')">${h.done?.[todayISO()]?'Desmarcar':'Marcar'}</button><button class="secondary danger smallbtn" onclick="removeHabit('${h.id}')">×</button></div>`).join('')||'<div class="empty">Adicione seu primeiro hábito.</div>'}
-
 function addHabit(){let n=prompt('Qual hábito deseja acompanhar?');if(n?.trim()){habits.push({id:uid(),name:n.trim(),done:{}});saveAndRender()}}
-
 function toggleHabit(id){let h=habits.find(x=>x.id===id);h.done[todayISO()]=!h.done[todayISO()];saveAndRender()}
-
 function removeHabit(id){habits=habits.filter(x=>x.id!==id);saveAndRender()}
-
 function setFinanceArea(a){financeArea=a;$('finPersonal').classList.toggle('selected',a==='personal');$('finGaya').classList.toggle('selected',a==='gaya');renderFinance()}
-
 function financeCats(){return categories.filter(c=>c.area==='finance-'+financeArea)}
-
 function defaultFinanceCats(){let names=financeArea==='personal'?['Beleza','Extras','Uber','Social','Alimentação','Saúde','Moradia','Transporte','Compras','Educação']:['Eventos','Materiais','Fornecedores','Marketing','Transporte','Alimentação','Receitas de vivências','Outros'];return names}
-
 function renderFinance(){
-
 let month=$('finMonth').value||todayISO().slice(0,7),type=$('finType').value,term=($('finSearch').value||'').toLowerCase(),cat=$('finCategoryFilter').value;
-
 let cats=financeCats();$('finCategoryFilter').innerHTML='<option value="">Todas as categorias</option>'+cats.map(c=>`<option ${cat===c.name?'selected':''}>${esc(c.name)}</option>`).join('');
-
 let list=money.filter(x=>x.area===financeArea&&x.date?.startsWith(month)&&(!type||x.type===type)&&(!cat||x.category===cat)&&(!term||[x.title,x.category,x.notes].join(' ').toLowerCase().includes(term)));
-
 let all=money.filter(x=>x.area===financeArea&&x.date?.startsWith(month)),inc=all.filter(x=>x.type==='income').reduce((s,x)=>s+Number(x.value),0),exp=all.filter(x=>x.type==='expense').reduce((s,x)=>s+Number(x.value),0);
-
 $('finIncome').textContent=moneyFmt(inc);$('finExpense').textContent=moneyFmt(exp);$('finBalance').textContent=moneyFmt(inc-exp);
-
 $('moneyList').innerHTML=list.sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<div class="item"><div class="info"><strong>${esc(x.title)}</strong><small>${fmtDate(x.date)} · ${esc(x.category)}</small><strong>${x.type==='expense'?'-':'+'}${moneyFmt(x.value)}</strong></div><button class="secondary smallbtn" onclick="openMoney('${x.id}')">Editar</button></div>`).join('')||'<div class="empty">Nenhum lançamento encontrado.</div>';
-
 $('financeCategories').innerHTML=cats.map(c=>`<div class="item"><span class="info">${esc(c.name)}</span><button class="secondary smallbtn" onclick="editFinanceCategory('${c.id}')">Editar</button><button class="secondary danger smallbtn" onclick="deleteFinanceCategory('${c.id}')">Excluir</button></div>`).join('')
-
 }
-
 function openMoney(id=null){let x=id?money.find(z=>z.id===id):null;let cats=financeCats();modal(`<div class="modalhead"><h2>${x?'Editar':'Novo'} lançamento</h2><button class="close" onclick="closeModal()">×</button></div><label>Descrição</label><input id="mTitle" value="${esc(x?.title||'')}"><label>Valor (R$)</label><input id="mValue" type="number" step="0.01" value="${x?.value||''}"><label>Tipo</label><select id="mType"><option value="expense">Despesa</option><option value="income">Receita</option></select><label>Data</label><input id="mDate" type="date" value="${x?.date||todayISO()}"><label>Categoria</label><select id="mCategory">${cats.map(c=>`<option ${x?.category===c.name?'selected':''}>${esc(c.name)}</option>`).join('')}</select><label>Observações</label><textarea id="mNotes">${esc(x?.notes||'')}</textarea><button class="primary" onclick="saveMoney('${x?.id||''}')">Salvar lançamento</button>${x?`<button class="secondary danger" onclick="deleteMoney('${x.id}')">Excluir</button>`:''}`);if(x)$('mType').value=x.type}
-
 function saveMoney(id){let title=$('mTitle').value.trim(),value=Number($('mValue').value);if(!title||!value){alert('Preencha a descrição e o valor.');return}let x={id:id||uid(),area:financeArea,title,value,type:$('mType').value,date:$('mDate').value,category:$('mCategory').value,notes:$('mNotes').value};if(id)money=money.map(z=>z.id===id?x:z);else money.push(x);closeModal();saveAndRender()}
-
 function deleteMoney(id){let x=money.find(z=>z.id===id);if(confirm('Mover lançamento para a lixeira?')){trash.push({kind:'money',item:x,deletedAt:Date.now()});money=money.filter(z=>z.id!==id);closeModal();saveAndRender()}}
-
 function addFinanceCategory(){let n=prompt('Nome da nova categoria:');if(n?.trim()){categories.push({id:uid(),area:'finance-'+financeArea,name:n.trim()});saveAndRender()}}
-
 function editFinanceCategory(id){let c=categories.find(x=>x.id===id),n=prompt('Editar categoria:',c.name);if(n?.trim()){let old=c.name;c.name=n.trim();money.forEach(x=>{if(x.area===financeArea&&x.category===old)x.category=c.name});saveAndRender()}}
-
 function deleteFinanceCategory(id){let c=categories.find(x=>x.id===id);if(!confirm(`Excluir ${c.name}? Os lançamentos existentes serão mantidos.`))return;categories=categories.filter(x=>x.id!==id);saveAndRender()}
-
 function setContentArea(a){contentArea=a;$('contentGaya').classList.toggle('selected',a==='gaya');$('contentPersonal').classList.toggle('selected',a==='personal');$('contentCard').classList.toggle('beige',a==='gaya');renderContents()}
-
 function renderContents(){$('contentList').innerHTML=contents.filter(x=>x.area===contentArea).map(x=>`<div class="item"><div class="info"><strong>${esc(x.title)}</strong><small>${x.date?fmtDate(x.date):'Sem data'} · ${esc(x.status)}</small></div><button class="secondary smallbtn" onclick="openContent('${x.id}')">Editar</button></div>`).join('')||'<div class="empty">Nenhum conteúdo planejado.</div>'}
-
 function openContent(id=null){let x=id?contents.find(z=>z.id===id):null;modal(`<div class="modalhead"><h2>${x?'Editar':'Novo'} conteúdo</h2><button class="close" onclick="closeModal()">×</button></div><label>Título/ideia</label><input id="cTitle" value="${esc(x?.title||'')}"><label>Data de publicação</label><input id="cDate" type="date" value="${x?.date||''}"><label>Status</label><select id="cStatus"><option>Ideia</option><option>Roteiro</option><option>Produção</option><option>Agendado</option><option>Publicado</option></select><label>Legenda/observações</label><textarea id="cNotes">${esc(x?.notes||'')}</textarea><button class="primary" onclick="saveContent('${x?.id||''}')">Salvar</button>${x?`<button class="secondary danger" onclick="deleteContent('${x.id}')">Excluir</button>`:''}`);if(x)$('cStatus').value=x.status}
-
 function saveContent(id){let title=$('cTitle').value.trim();if(!title)return;let x={id:id||uid(),area:contentArea,title,date:$('cDate').value,status:$('cStatus').value,notes:$('cNotes').value};if(id)contents=contents.map(z=>z.id===id?x:z);else contents.push(x);closeModal();saveAndRender()}
-
 function deleteContent(id){let x=contents.find(z=>z.id===id);trash.push({kind:'content',item:x,deletedAt:Date.now()});contents=contents.filter(z=>z.id!==id);closeModal();saveAndRender()}
-
 function renderGaya(){$('gayaGoalText').value=gayaGoals.text||'';$('gayaEventList').innerHTML=gayaEvents.map(x=>`<div class="item beige"><div class="info"><strong>${esc(x.title)}</strong><small>${x.date?fmtDate(x.date):''} ${esc(x.notes||'')}</small></div><button class="secondary smallbtn" onclick="openGayaEvent('${x.id}')">Editar</button></div>`).join('')||'<div class="empty">Nenhum evento cadastrado.</div>';$('gayaIdeaList').innerHTML=gayaIdeas.map((x,i)=>`<div class="item beige"><div class="info">${esc(x.text)}</div><button class="secondary danger smallbtn" onclick="gayaIdeas.splice(${i},1);saveAndRender()">Excluir</button></div>`).join('')}
-
 function saveGayaGoal(){gayaGoals.text=$('gayaGoalText').value;saveAndRender();alert('Metas salvas!')}
-
 function saveGayaIdea(){let t=$('gayaIdeaText').value.trim();if(t){gayaIdeas.push({text:t});$('gayaIdeaText').value='';saveAndRender()}}
-
 function openGayaEvent(id=null){let x=id?gayaEvents.find(z=>z.id===id):null;modal(`<div class="modalhead"><h2>Evento Gaya</h2><button class="close" onclick="closeModal()">×</button></div><label>Nome</label><input id="gTitle" value="${esc(x?.title||'')}"><label>Data</label><input id="gDate" type="date" value="${x?.date||''}"><label>Detalhes</label><textarea id="gNotes">${esc(x?.notes||'')}</textarea><button class="primary" onclick="saveGayaEvent('${x?.id||''}')">Salvar evento</button>${x?`<button class="secondary danger" onclick="deleteGayaEvent('${x.id}')">Excluir</button>`:''}`)}
-
 function saveGayaEvent(id){let title=$('gTitle').value.trim();if(!title)return;let x={id:id||uid(),title,date:$('gDate').value,notes:$('gNotes').value};if(id)gayaEvents=gayaEvents.map(z=>z.id===id?x:z);else gayaEvents.push(x);closeModal();saveAndRender()}
-
 function deleteGayaEvent(id){let x=gayaEvents.find(z=>z.id===id);trash.push({kind:'gayaEvent',item:x,deletedAt:Date.now()});gayaEvents=gayaEvents.filter(z=>z.id!==id);closeModal();saveAndRender()}
-
-function saveGayaIdea(){let t=$('gayaIdeaText').value.trim();if(t){gayaIdeas.push({text:t});$('gayaIdeaText').value='';saveAndRender()}}
-
 function renderSearch(){
-
 let q=($('globalSearch').value||'').toLowerCase().trim();let results=[];
-
 if(!q){$('searchResults').innerHTML='<div class="empty">Digite algo para buscar.</div>';return}
-
 if(searchType==='all'||searchType==='entries')entries.forEach(x=>{if([x.title,x.category,x.notes,x.location].join(' ').toLowerCase().includes(q))results.push({label:'Agenda',title:x.title,sub:x.date?fmtDate(x.date):'Tarefa',action:`${x.type==='task'?'openTask':'openEvent'}('${x.id}')`})});
-
 if(searchType==='all'||searchType==='money')money.forEach(x=>{if([x.title,x.category,x.notes].join(' ').toLowerCase().includes(q))results.push({label:'Financeiro',title:x.title,sub:`${fmtDate(x.date)} · ${moneyFmt(x.value)}`,action:`go('finance')`})});
-
 if(searchType==='all'||searchType==='contents')contents.forEach(x=>{if([x.title,x.notes,x.status].join(' ').toLowerCase().includes(q))results.push({label:'Conteúdo',title:x.title,sub:x.status,action:`go('contents')`})});
-
 if(searchType==='all'||searchType==='ideas')ideas.concat(gayaIdeas).forEach(x=>{if(x.text.toLowerCase().includes(q))results.push({label:'Ideia',title:x.text,sub:'Anotação',action:`go('tasks')`})});
-
 $('searchResults').innerHTML=results.map(x=>`<div class="item"><div class="info"><span class="pill">${x.label}</span><strong>${esc(x.title)}</strong><small>${esc(x.sub)}</small></div><button class="secondary smallbtn" onclick="${x.action}">Abrir</button></div>`).join('')||'<div class="empty">Nenhum resultado encontrado.</div>'
-
 }
-
 function setSearchType(t){searchType=t;document.querySelectorAll('[data-search]').forEach(b=>b.classList.toggle('selected',b.dataset.search===t));renderSearch()}
-
 function weeklyReview(){modal(`<div class="modalhead"><h2>Revisão semanal ✨</h2><button class="close" onclick="closeModal()">×</button></div><p>Um momento para olhar para a semana que passou e preparar a próxima.</p><label>O que funcionou bem?</label><textarea id="wr1"></textarea><label>O que quero melhorar?</label><textarea id="wr2"></textarea><label>Minhas prioridades da próxima semana</label><textarea id="wr3"></textarea><button class="primary" onclick="saveWeeklyReview()">Salvar revisão</button>`)}
-
 function saveWeeklyReview(){let list=load('weeklyReviews',[]);list.push({date:todayISO(),good:$('wr1').value,improve:$('wr2').value,priorities:$('wr3').value});save('weeklyReviews',list);closeModal();alert('Revisão salva!')}
-
 function setAccent(v){document.documentElement.style.setProperty('--rose',v);save('accent',v)}
-
 function saveSettings(){settings.notifications=$('notificationsEnabled').checked;settings.reminder=Number($('reminderMinutes').value);settings.weekly=$('weeklyReminder').checked;save('settings',settings)}
-
 function requestNotifications(){if(!('Notification'in window)){alert('Este navegador não oferece notificações.');return}Notification.requestPermission().then(p=>{if(p==='granted'){settings.notifications=true;$('notificationsEnabled').checked=true;saveSettings();alert('Notificações permitidas!')}else alert('A permissão não foi concedida.')})}
-
 function checkReminders(){
-
 if(!settings.notifications||!('Notification'in window)||Notification.permission!=='granted')return;
-
 let now=new Date(),key=dateISO(now)+'-'+now.getHours()+'-'+now.getMinutes();if(lastReminderCheck===key)return;lastReminderCheck=key;
-
 for(let offset=0;offset<=1;offset++){let d=new Date(now);d.setDate(d.getDate()+offset);let ds=dateISO(d);entriesForDate(ds).filter(x=>x.type==='event'&&x.reminder&&!x.done).forEach(e=>{if(!e.start)return;let [h,m]=e.start.split(':').map(Number),when=new Date(d.getFullYear(),d.getMonth(),d.getDate(),h,m),diff=Math.round((when-now)/60000);if(diff===settings.reminder)new Notification('Planner LF · Lembrete',{body:`${e.title} ${offset?'amanhã':'hoje'} às ${e.start}`})})}
-
 if(settings.weekly&&now.getDay()===0&&now.getHours()===9&&now.getMinutes()===0)new Notification('Planner LF · Revisão semanal',{body:'Reserve um momento para planejar a próxima semana.'})
-
 }
-
 function exportData(){let data={entries,money,habits,gayaEvents,contents,ideas,categories,gayaGoals,gayaIdeas,trash,settings,weeklyReviews:load('weeklyReviews',[])};let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='backup-planner-lf.json';a.click();URL.revokeObjectURL(url)}
-
 function importData(ev){let file=ev.target.files[0];if(!file)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);['entries','money','habits','gayaEvents','contents','ideas','categories','gayaGoals','gayaIdeas','trash','settings','weeklyReviews'].forEach(k=>{if(d[k]!==undefined)save(k,d[k])});location.reload()}catch(e){alert('Não foi possível ler esse backup.')}};r.readAsText(file)}
-
 function renderTrash(){let cutoff=Date.now()-30*86400000;trash=trash.filter(x=>x.deletedAt>cutoff);$('trashList').innerHTML=trash.map((x,i)=>`<div class="item"><div class="info"><strong>${esc(x.item.title||x.item.name||x.item.text||'Item')}</strong><small>${x.kind}</small></div><button class="secondary smallbtn" onclick="restoreTrash(${i})">Restaurar</button><button class="secondary danger smallbtn" onclick="trash.splice(${i},1);persist();renderTrash()">Excluir</button></div>`).join('')||'<div class="empty">A lixeira está vazia.</div>';persist()}
-
 function restoreTrash(i){let x=trash[i];if(x.kind==='entry')entries.push(x.item);if(x.kind==='money')money.push(x.item);if(x.kind==='content')contents.push(x.item);if(x.kind==='gayaEvent')gayaEvents.push(x.item);trash.splice(i,1);saveAndRender()}
-
 function addDefaultCategories(){if(!categories.length){['Trabalho','Pessoal','Estudos','Saúde','Social'].forEach(name=>categories.push({id:uid(),area:'agenda',name}));['Beleza','Extras','Uber','Social','Alimentação','Saúde','Moradia','Transporte','Compras','Educação'].forEach(name=>categories.push({id:uid(),area:'finance-personal',name}));['Eventos','Materiais','Fornecedores','Marketing','Transporte','Alimentação','Receitas de vivências','Outros'].forEach(name=>categories.push({id:uid(),area:'finance-gaya',name}));persist()}}
-
 function init(){
-
 addDefaultCategories();let accent=load('accent',null);if(accent)document.documentElement.style.setProperty('--rose',accent);
-
 $('finMonth').value=todayISO().slice(0,7);$('notificationsEnabled').checked=!!settings.notifications;$('reminderMinutes').value=settings.reminder||15;$('weeklyReminder').checked=settings.weekly!==false;
-
 renderHome();renderAgenda();renderTasks();renderFinance();renderContents();renderGaya();renderHabits();renderTrash();setView('month');
-
 setInterval(checkReminders,30000);checkReminders()
-
 }
-
 init();
-
 </script>
-
 </body>
-
 </html>
