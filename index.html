@@ -108,8 +108,6 @@ nav button.active{color:var(--rose)}
 
 .selected{background:var(--rose)!important;color:white!important}
 
-/* Calendário mensal com uma bolinha por item */
-
 .monthgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
 
 .monthgrid div{min-height:42px;padding:7px 2px;border-radius:9px;font-size:12px}
@@ -690,9 +688,11 @@ let currentDate=new Date(),agendaView='month',financeArea='personal',contentArea
 
 searchType='all',lastReminderCheck='',taskFilter='open',habitFilter='active';
 
-/* Histórico de navegação para o botão Retornar */
+/* Navegação: histórico interno sincronizado com o botão voltar do navegador */
 
 let pageHistory=[];
+
+let navigationReady=false;
 
 const todayISO=()=>dateISO(new Date());
 
@@ -726,7 +726,7 @@ save('monthlyGoals',monthlyGoals);save('savingsGoals',savingsGoals);
 
 };
 
-/* Navegação com retorno à tela anterior */
+/* Mostra a tela sem alterar o histórico */
 
 function currentPage(){
 
@@ -734,21 +734,27 @@ return document.querySelector('.page.active')?.id||'home';
 
 }
 
-function go(page,fromBack=false){
+function showPage(page){
 
-const previous=currentPage();
+const target=$(page);
 
-if(!fromBack&&previous!==page)pageHistory.push(previous);
+if(!target)return false;
 
 document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
 
-$(page).classList.add('active');
+target.classList.add('active');
 
 document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
 
 if(page==='agenda')renderAgenda();
 
-if(page==='finance'){renderFinance();$('finance').classList.toggle('gaya-theme',financeArea==='gaya')}
+if(page==='finance'){
+
+renderFinance();
+
+$('finance').classList.toggle('gaya-theme',financeArea==='gaya');
+
+}
 
 if(page==='home')renderHome();
 
@@ -764,15 +770,79 @@ if(page==='tasks')renderTasks();
 
 if(page==='habits')renderHabits();
 
+return true;
+
 }
+
+/* Abre uma tela e registra de onde a pessoa veio */
+
+function go(page){
+
+if(!$(page))return;
+
+const previous=currentPage();
+
+if(previous===page)return;
+
+pageHistory.push(previous);
+
+if(navigationReady){
+
+history.pushState({plannerPage:page},'','#'+page);
+
+}
+
+showPage(page);
+
+}
+
+/* O botão Retornar volta exatamente à tela anterior */
 
 function goBack(){
 
-const previous=pageHistory.pop();
+if(pageHistory.length===0){
 
-go(previous||'home',true);
+showPage('more');
+
+return;
 
 }
+
+if(navigationReady){
+
+history.back();
+
+}else{
+
+showPage(pageHistory.pop());
+
+}
+
+}
+
+/* O botão voltar do iPhone/navegador também troca a tela */
+
+window.addEventListener('popstate',()=>{
+
+if(pageHistory.length){
+
+pageHistory.pop();
+
+}
+
+const statePage=history.state?.plannerPage;
+
+if(statePage&&$(statePage)){
+
+showPage(statePage);
+
+}else{
+
+showPage(pageHistory.length?pageHistory[pageHistory.length-1]:'home');
+
+}
+
+});
 
 function modal(html){$('modalRoot').innerHTML=`<div class="modal" onclick="if(event.target===this)closeModal()"><div class="modalbox">${html}</div></div>`}
 
@@ -1186,27 +1256,13 @@ categories=categories.filter(x=>x.id!==id);saveAndRender();
 
 function setTaskFilter(v){taskFilter=v;renderTasks()}
 
-/* Pendentes: tarefas sem data e tarefas atrasadas.
-
-   Concluídas: todas as tarefas concluídas.
-
-   Todas: todas as tarefas, inclusive as futuras. */
-
 function renderTasks(){
 
 ['open','done','all'].forEach(v=>$('task'+v[0].toUpperCase()+v.slice(1)+'Tab').classList.toggle('selected',taskFilter===v));
 
 let allTasks=entries.filter(x=>x.type==='task');
 
-let list=taskFilter==='all'
-
-?allTasks
-
-:taskFilter==='done'
-
-?allTasks.filter(x=>x.done)
-
-:allTasks.filter(x=>!x.done&&(!x.date||x.date<todayISO()));
+let list=taskFilter==='all'?allTasks:taskFilter==='done'?allTasks.filter(x=>x.done):allTasks.filter(x=>!x.done&&(!x.date||x.date<todayISO()));
 
 let overdue=list.filter(x=>x.date&&x.date<todayISO()&&!x.done);
 
@@ -1694,7 +1750,15 @@ $('weeklyReminder').checked=settings.weekly!==false;
 
 renderHome();renderAgenda();renderTasks();renderFinance();renderContents();renderGaya();renderHabits();renderTrash();
 
-setView('month');setInterval(checkReminders,30000);checkReminders();
+setView('month');
+
+/* Define o estado inicial do histórico sem criar uma etapa falsa */
+
+history.replaceState({plannerPage:'home'},'','#home');
+
+navigationReady=true;
+
+setInterval(checkReminders,30000);checkReminders();
 
 }
 
