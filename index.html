@@ -1,3 +1,5 @@
+
+
 <!DOCTYPE html>
 
 <html lang="pt-BR">
@@ -106,15 +108,19 @@ nav button.active{color:var(--rose)}
 
 .selected{background:var(--rose)!important;color:white!important}
 
+/* Calendário mensal com uma bolinha por item */
+
 .monthgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
 
 .monthgrid div{min-height:42px;padding:7px 2px;border-radius:9px;font-size:12px}
 
-.monthgrid .day{background:white}
+.monthgrid .day{background:white;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:54px}
 
 .monthgrid .today{background:var(--pink);font-weight:bold;color:var(--rose)}
 
-.monthgrid .has{border-bottom:3px solid var(--sage)}
+.monthdots{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:3px;max-width:100%}
+
+.monthdot{display:inline-block;width:7px;height:7px;border-radius:50%;flex:none}
 
 .hidden{display:none!important}
 
@@ -166,9 +172,17 @@ nav button.active{color:var(--rose)}
 
 .chartbar{height:13px;background:#f0e8e9;border-radius:20px;overflow:hidden;flex:1}
 
-.chartbar span{height:100%;display:block;background:var(--rose)}
+@media(min-width:650px){
 
-@media(min-width:650px){.modal{align-items:center}.modalbox{border-radius:22px}.monthgrid div{min-height:58px}}
+.modal{align-items:center}
+
+.modalbox{border-radius:22px}
+
+.monthgrid div{min-height:58px}
+
+.monthgrid .day{min-height:65px}
+
+}
 
 </style>
 
@@ -245,8 +259,6 @@ nav button.active{color:var(--rose)}
 </div>
 
 <div id="agendaCalendar" class="card"></div>
-
-<!-- METAS MENSAIS -->
 
 <div class="card" id="monthlyGoalsCard">
 
@@ -362,6 +374,8 @@ nav button.active{color:var(--rose)}
 
 <section id="finance" class="page">
 
+<button class="secondary" onclick="goBack()">← Retornar</button>
+
 <h2>Financeiro</h2>
 
 <div class="tabs">
@@ -426,21 +440,9 @@ nav button.active{color:var(--rose)}
 
 </div>
 
-<div class="card">
+<div class="card"><h3>Resumo por categoria</h3><div id="financeChart"></div></div>
 
-<h3>Resumo por categoria</h3>
-
-<div id="financeChart"></div>
-
-</div>
-
-<div class="card">
-
-<h3>Comparação com o mês anterior</h3>
-
-<div id="financeComparison"></div>
-
-</div>
+<div class="card"><h3>Comparação com o mês anterior</h3><div id="financeComparison"></div></div>
 
 <div class="card">
 
@@ -468,6 +470,8 @@ nav button.active{color:var(--rose)}
 
 <section id="contents" class="page">
 
+<button class="secondary" onclick="goBack()">← Retornar</button>
+
 <h2>Conteúdos</h2>
 
 <div class="tabs">
@@ -493,6 +497,8 @@ nav button.active{color:var(--rose)}
 </section>
 
 <section id="gaya" class="page">
+
+<button class="secondary" onclick="goBack()">← Retornar</button>
 
 <h2>Gestão Gaya</h2>
 
@@ -533,6 +539,8 @@ nav button.active{color:var(--rose)}
 </section>
 
 <section id="search" class="page">
+
+<button class="secondary" onclick="goBack()">← Retornar</button>
 
 <h2>Buscar</h2>
 
@@ -577,6 +585,8 @@ nav button.active{color:var(--rose)}
 </section>
 
 <section id="settings" class="page">
+
+<button class="secondary" onclick="goBack()">← Retornar</button>
 
 <h2>Configurações</h2>
 
@@ -680,6 +690,10 @@ let currentDate=new Date(),agendaView='month',financeArea='personal',contentArea
 
 searchType='all',lastReminderCheck='',taskFilter='open',habitFilter='active';
 
+/* Histórico de navegação para o botão Retornar */
+
+let pageHistory=[];
+
 const todayISO=()=>dateISO(new Date());
 
 const dateISO=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -712,7 +726,19 @@ save('monthlyGoals',monthlyGoals);save('savingsGoals',savingsGoals);
 
 };
 
-function go(page){
+/* Navegação com retorno à tela anterior */
+
+function currentPage(){
+
+return document.querySelector('.page.active')?.id||'home';
+
+}
+
+function go(page,fromBack=false){
+
+const previous=currentPage();
+
+if(!fromBack&&previous!==page)pageHistory.push(previous);
 
 document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
 
@@ -724,9 +750,27 @@ if(page==='agenda')renderAgenda();
 
 if(page==='finance'){renderFinance();$('finance').classList.toggle('gaya-theme',financeArea==='gaya')}
 
-if(page==='home')renderHome();if(page==='search')renderSearch();if(page==='settings')renderTrash();
+if(page==='home')renderHome();
 
-if(page==='contents')renderContents();if(page==='gaya')renderGaya();if(page==='tasks')renderTasks();if(page==='habits')renderHabits();
+if(page==='search')renderSearch();
+
+if(page==='settings')renderTrash();
+
+if(page==='contents')renderContents();
+
+if(page==='gaya')renderGaya();
+
+if(page==='tasks')renderTasks();
+
+if(page==='habits')renderHabits();
+
+}
+
+function goBack(){
+
+const previous=pageHistory.pop();
+
+go(previous||'home',true);
 
 }
 
@@ -1032,9 +1076,11 @@ for(let i=0;i<offset;i++)html+='<div></div>';
 
 for(let n=1;n<=days;n++){
 
-let ds=dateISO(new Date(y,m,n)),list=entriesForDate(ds),color=list.length?catColor(list[0].category):'';
+let ds=dateISO(new Date(y,m,n)),list=entriesForDate(ds);
 
-html+=`<div class="day ${ds===todayISO()?'today':''} ${list.length?'has':''}" style="${list.length?'border-bottom-color:'+color:''}" onclick="selectAgendaDate('${ds}')">${n}</div>`;
+let dots=list.map(e=>`<span class="monthdot" style="background:${catColor(e.category)}" title="${esc(e.title)}"></span>`).join('');
+
+html+=`<div class="day ${ds===todayISO()?'today':''}" onclick="selectAgendaDate('${ds}')"><span>${n}</span>${list.length?`<div class="monthdots">${dots}</div>`:''}</div>`;
 
 }
 
@@ -1140,13 +1186,43 @@ categories=categories.filter(x=>x.id!==id);saveAndRender();
 
 function setTaskFilter(v){taskFilter=v;renderTasks()}
 
+/* Pendentes: tarefas sem data e tarefas atrasadas.
+
+   Concluídas: todas as tarefas concluídas.
+
+   Todas: todas as tarefas, inclusive as futuras. */
+
 function renderTasks(){
 
 ['open','done','all'].forEach(v=>$('task'+v[0].toUpperCase()+v.slice(1)+'Tab').classList.toggle('selected',taskFilter===v));
 
-let list=entries.filter(x=>x.type==='task'&&!x.date&&(taskFilter==='all'||(taskFilter==='done'?x.done:!x.done)));
+let allTasks=entries.filter(x=>x.type==='task');
 
-$('taskList').innerHTML=list.map(itemHTML).join('')||'<div class="empty">Nenhuma tarefa nesta lista.</div>';
+let list=taskFilter==='all'
+
+?allTasks
+
+:taskFilter==='done'
+
+?allTasks.filter(x=>x.done)
+
+:allTasks.filter(x=>!x.done&&(!x.date||x.date<todayISO()));
+
+let overdue=list.filter(x=>x.date&&x.date<todayISO()&&!x.done);
+
+let regular=list.filter(x=>!overdue.includes(x));
+
+let html='';
+
+if(overdue.length){
+
+html+=`<div class="card"><h3 class="priority-high">Pendentes de dias anteriores</h3><p class="muted">Estas tarefas passaram da data prevista. Você pode concluí-las ou editar a data.</p>${overdue.map(itemHTML).join('')}</div>`;
+
+}
+
+html+=regular.map(itemHTML).join('');
+
+$('taskList').innerHTML=html||'<div class="empty">Nenhuma tarefa nesta lista.</div>';
 
 $('ideaList').innerHTML=ideas.map((x,i)=>`<div class="item"><div class="info">${esc(x.text)}</div><button class="secondary danger smallbtn" onclick="deleteIdea(${i})">Excluir</button></div>`).join('');
 
